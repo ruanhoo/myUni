@@ -1,0 +1,71 @@
+import { useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { useApp } from '../App'
+import { applyFilters, defaultFilters, sat75, type Filters } from '../lib'
+
+const pct = (n: number | null) => (n == null ? '—' : `${Math.round(n * 100)}%`)
+const usd = (n: number | null) => (n == null ? '—' : `$${n.toLocaleString()}`)
+type Sort = 'name' | 'admit' | 'sat' | 'cost'
+
+export default function Browse() {
+  const { universities, deadlines, list, compare, toggleList, toggleCompare } = useApp()
+  const [f, setF] = useState<Filters>(defaultFilters)
+  const [sort, setSort] = useState<Sort>('name')
+  const [limit, setLimit] = useState(50)
+  const states = useMemo(() => [...new Set(universities.map((u) => u.state))].sort(), [universities])
+  const hasDeadlines = useMemo(() => new Set(deadlines.map((d) => d.id)), [deadlines])
+  const rows = useMemo(() => {
+    const r = applyFilters(universities, f)
+    const key: Record<Sort, (u: (typeof r)[number]) => number | string> = {
+      name: (u) => u.name, admit: (u) => u.admissionRate ?? 2, sat: (u) => -(sat75(u) ?? 0), cost: (u) => u.netPrice ?? 1e9,
+    }
+    return [...r].sort((a, b) => (key[sort](a) < key[sort](b) ? -1 : key[sort](a) > key[sort](b) ? 1 : 0))
+  }, [universities, f, sort])
+  const set = <K extends keyof Filters>(k: K, v: Filters[K]) => { setF({ ...f, [k]: v }); setLimit(50) }
+  const input = 'border rounded px-2 py-1 bg-white'
+  return (
+    <div>
+      <div className="grid gap-3 md:grid-cols-3 mb-4 text-sm">
+        <input className={input} placeholder="Search name or city" value={f.q} onChange={(e) => set('q', e.target.value)} />
+        <select className={input} value={f.state} onChange={(e) => set('state', e.target.value)}>
+          <option value="">All states</option>{states.map((s) => <option key={s}>{s}</option>)}
+        </select>
+        <select className={input} value={f.control} onChange={(e) => set('control', e.target.value as Filters['control'])}>
+          <option value="">Public & private</option><option value="public">Public</option>
+          <option value="private-nonprofit">Private nonprofit</option>
+        </select>
+        <label>Max admission rate: {f.maxAdmit === 100 ? 'any' : `${f.maxAdmit}%`}
+          <input type="range" min={5} max={100} step={5} className="w-full" value={f.maxAdmit} onChange={(e) => set('maxAdmit', +e.target.value)} /></label>
+        <label>Min SAT (75th pct): {f.minSat || 'any'}
+          <input type="range" min={0} max={1600} step={50} className="w-full" value={f.minSat} onChange={(e) => set('minSat', +e.target.value)} /></label>
+        <label>Max net price: {f.maxCost >= 100000 ? 'any' : usd(f.maxCost)}
+          <input type="range" min={5000} max={100000} step={5000} className="w-full" value={f.maxCost} onChange={(e) => set('maxCost', +e.target.value)} /></label>
+      </div>
+      <div className="flex justify-between items-center mb-2 text-sm">
+        <span>{rows.length} universities</span>
+        <label>Sort <select className={input} value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
+          <option value="name">Name</option><option value="admit">Admission rate</option>
+          <option value="sat">SAT (high→low)</option><option value="cost">Net price</option></select></label>
+      </div>
+      <div className="overflow-x-auto bg-white rounded shadow">
+        <table className="w-full text-sm">
+          <thead className="text-left bg-slate-100"><tr>
+            <th className="p-2">University</th><th>State</th><th>Admit</th><th>SAT mid-50%</th><th>Net price</th><th>Deadlines</th><th></th>
+          </tr></thead>
+          <tbody>{rows.slice(0, limit).map((u) => (
+            <tr key={u.id} className="border-t">
+              <td className="p-2"><Link className="text-blue-700 hover:underline" to={`/u/${u.id}`}>{u.name}</Link></td>
+              <td>{u.state}</td><td>{pct(u.admissionRate)}</td>
+              <td>{u.satMath25 != null && u.satEbrw25 != null ? `${u.satMath25 + u.satEbrw25}–${sat75(u)}` : '—'}</td>
+              <td>{usd(u.netPrice)}</td><td>{hasDeadlines.has(u.id) ? '✓' : ''}</td>
+              <td className="whitespace-nowrap p-2 space-x-1">
+                <button className="border rounded px-2" onClick={() => toggleList(u.id)}>{list.includes(u.id) ? '★' : '☆'} list</button>
+                <button className="border rounded px-2" onClick={() => toggleCompare(u.id)}>{compare.includes(u.id) ? '✓' : '+'} compare</button>
+              </td>
+            </tr>))}</tbody>
+        </table>
+      </div>
+      {rows.length > limit && <button className="mt-3 border rounded px-3 py-1 bg-white" onClick={() => setLimit(limit + 50)}>Show more</button>}
+    </div>
+  )
+}

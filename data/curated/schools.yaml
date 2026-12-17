@@ -1,0 +1,16 @@
+- id: 166027
+  url: https://college.harvard.edu/academics
+  colleges:
+    - { name: Harvard College (Arts & Sciences) }
+    - { name: John A. Paulson School of Engineering and Applied Sciences }
+- id: 243744
+  url: https://admission.stanford.edu/academics/
+  colleges:
+    - { name: School of Humanities and Sciences }
+    - { name: School of Engineering }
+    - { name: Doerr School of Sustainability }
+- id: 130794
+  url: https://admissions.yale.edu/academics
+  colleges:
+    - { name: Yale College }
+    - { name: Yale School of Engineering & Applied Science }

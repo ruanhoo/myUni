@@ -1,0 +1,56 @@
+import type { University } from './schema'
+
+export type Filters = {
+  q: string; state: string; control: '' | University['control']
+  maxAdmit: number; minSat: number; maxCost: number
+}
+export const defaultFilters: Filters = { q: '', state: '', control: '', maxAdmit: 100, minSat: 0, maxCost: 100000 }
+
+export const sat75 = (u: University) => (u.satMath75 != null && u.satEbrw75 != null ? u.satMath75 + u.satEbrw75 : null)
+export const sat25 = (u: University) => (u.satMath25 != null && u.satEbrw25 != null ? u.satMath25 + u.satEbrw25 : null)
+
+export function applyFilters(list: University[], f: Filters): University[] {
+  const q = f.q.trim().toLowerCase()
+  return list.filter((u) => {
+    if (q && !`${u.name} ${u.city}`.toLowerCase().includes(q)) return false
+    if (f.state && u.state !== f.state) return false
+    if (f.control && u.control !== f.control) return false
+    if (f.maxAdmit < 100 && (u.admissionRate == null || u.admissionRate * 100 > f.maxAdmit)) return false
+    if (f.minSat > 0 && (sat75(u) == null || sat75(u)! < f.minSat)) return false
+    if (f.maxCost < 100000 && (u.netPrice == null || u.netPrice > f.maxCost)) return false
+    return true
+  })
+}
+
+export type Tier = 'reach' | 'target' | 'safety' | 'unknown'
+/** Rough classification from SAT total (or ACT) vs. school's middle-50% range. Not advice. */
+export function classify(u: University, sat: number | null, act: number | null): Tier {
+  const selective = (u.admissionRate ?? 1) < 0.15
+  let lo: number | null, hi: number | null, me: number | null, slack: number
+  if (sat != null && sat25(u) != null && sat75(u) != null) { lo = sat25(u); hi = sat75(u); me = sat; slack = 20 }
+  else if (act != null && u.act25 != null && u.act75 != null) { lo = u.act25; hi = u.act75; me = act; slack = 1 }
+  else return 'unknown'
+  if (me >= hi!) return selective ? 'target' : 'safety'
+  if (me >= lo! - slack) return selective ? 'reach' : 'target'
+  return 'reach'
+}
+
+const pad = (n: number) => String(n).padStart(2, '0')
+const icsEscape = (s: string) => s.replace(/[\\;,]/g, (m) => '\\' + m).replace(/\n/g, '\\n')
+
+/** All-day events; dates are YYYY-MM-DD. */
+export function toIcs(events: { uid: string; date: string; title: string; description?: string }[]): string {
+  const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '')
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//myUni//EN', 'CALSCALE:GREGORIAN']
+  for (const e of events) {
+    const d = new Date(e.date + 'T00:00:00Z')
+    const next = new Date(d.getTime() + 86400000)
+    const fmt = (x: Date) => `${x.getUTCFullYear()}${pad(x.getUTCMonth() + 1)}${pad(x.getUTCDate())}`
+    lines.push('BEGIN:VEVENT', `UID:${e.uid}@myuni`, `DTSTAMP:${stamp}`,
+      `DTSTART;VALUE=DATE:${fmt(d)}`, `DTEND;VALUE=DATE:${fmt(next)}`,
+      `SUMMARY:${icsEscape(e.title)}`, ...(e.description ? [`DESCRIPTION:${icsEscape(e.description)}`] : []),
+      'END:VEVENT')
+  }
+  lines.push('END:VCALENDAR')
+  return lines.join('\r\n') + '\r\n'
+}
