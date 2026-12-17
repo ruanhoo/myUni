@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { useLocal } from '../data'
 import { useApp } from '../App'
 import { Mascot, randomTip, Sprite } from '../pixel'
 import { applyFilters, defaultFilters, intlTuition, sat75, type Filters } from '../lib'
@@ -10,8 +11,8 @@ type Sort = 'name' | 'admit' | 'sat' | 'cost'
 
 export default function Browse() {
   const { universities, deadlines, list, compare, toggleList, toggleCompare } = useApp()
-  const [f, setF] = useState<Filters>(defaultFilters)
-  const [sort, setSort] = useState<Sort>('name')
+  const [f, setF] = useLocal<Filters>('browse-filters', defaultFilters)
+  const [sort, setSort] = useLocal<Sort>('browse-sort', 'name')
   const [limit, setLimit] = useState(50)
   const states = useMemo(() => [...new Set(universities.map((u) => u.state))].sort(), [universities])
   const hasDeadlines = useMemo(() => new Set(deadlines.map((d) => d.id)), [deadlines])

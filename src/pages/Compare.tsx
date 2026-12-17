@@ -1,6 +1,7 @@
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useApp } from '../App'
+import { useLocal } from '../data'
 import { intlTuition } from '../lib'
 import { CATEGORY_CIP, categorizeCollege, CIP_FAMILY, COLLEGE_CATEGORIES, type CollegeCategory } from '../taxonomy'
 
@@ -44,7 +45,7 @@ function Universities() {
 const TABS = [['uni', 'Universities'], ['major', 'By major'], ['school', 'By school / college']] as const
 
 export default function Compare() {
-  const [tab, setTab] = useState<(typeof TABS)[number][0]>('uni')
+  const [tab, setTab] = useLocal<(typeof TABS)[number][0]>('compare-tab', 'uni')
   return (
     <div className="space-y-3">
       <div className="flex gap-2">{TABS.map(([k, label]) =>
@@ -57,7 +58,7 @@ export default function Compare() {
 /** Compare every university for one major (CIP4) or one field family (CIP2), using bachelor's degrees awarded. */
 function ByMajor() {
   const { universities, majors } = useApp()
-  const [sel, setSel] = useState('family:11')
+  const [sel, setSel] = useLocal('compare-major', 'family:11')
   const options = useMemo(() => {
     const m = new Map<string, string>()
     for (const rows of Object.values(majors)) for (const r of rows) m.set(r.cip, r.title)
@@ -90,7 +91,7 @@ function ByMajor() {
 /** Compare the schools/colleges of the same kind (engineering, business, ...) across universities. */
 function BySchool() {
   const { universities, schools, majors } = useApp()
-  const [cat, setCat] = useState<CollegeCategory>('Engineering')
+  const [cat, setCat] = useLocal<CollegeCategory>('compare-school-type', 'Engineering')
   const rows = useMemo(() => universities.map((u) => {
     const entry = schools.find((s) => s.id === u.id)
     const hits = (entry?.colleges ?? []).filter((c) => ((c.category as CollegeCategory | undefined) ?? categorizeCollege(c.name)) === cat)
