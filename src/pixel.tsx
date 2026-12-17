@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 /** Tiny pixel-art sprites rendered as crisp SVG from character grids. */
 const PAL: Record<string, string> = {
   G: '#5cb85c', g: '#3f9a45', K: '#1d2b1d', W: '#ffffff', R: '#e0574b', r: '#a83a32', P: '#ff9aa2',
@@ -34,16 +35,39 @@ const TIPS = [
   'Click “Compare” on up to 4 schools, then open the Compare tab.',
   'Try the “By major” tab to see which school is big in your field.',
   'Always verify deadlines on the official admissions site.',
-  'Add schools to My list to earn XP on your checklist!',
+  'Add schools to My list to earn XP on your quest map!',
+  'Enter your SAT or ACT in My list to see how far each dream school is.',
+  'Pick up to 3 dream schools — one clear goal at a time beats ten vague ones.',
+  'Hover over a column header to see what it means.',
+  'Middle 50% means half of admitted students scored inside that range — and a quarter scored above it.',
+  'Test-optional does not mean test-blind. Check each school’s policy.',
+  'Early Decision is binding; Restrictive Early Action is not, but limits other early applications.',
+  'Grade 9 and 10 count too: strong courses and real interests start the story.',
+  'Tuition for you shows the non-resident (international) price.',
+  'Ask teachers for recommendations early — they are busiest in the fall.',
+  'Many schools say essays matter most once grades and scores are strong. Start drafts in summer.',
+  'Your heart icon saves a school to My list. It stays in your browser only.',
+  'Compare tuition across schools in the Compare tab — sort by cost.',
+  'Download the .ics file in My list to put deadlines in your calendar.',
+  'Some schools don’t offer need-based aid to international students. Check before you fall in love.',
+  'Quebec or non-US schooling? Check whether the English test requirement applies to you.',
+  'Visit each school’s official page via the “official source” links.',
+  'A backup school you would actually enjoy is a win, not a failure.',
+  'Small steps count: one quest ticked today is progress.',
 ]
 export const randomTip = () => TIPS[Math.floor(Math.random() * TIPS.length)]
 
-/** A mascot with a speech bubble that cycles tips. */
-export function Mascot({ tip }: { tip: string }) {
+/** A mascot with a speech bubble that flips to a new tip every 15 seconds. */
+export function Mascot() {
+  const [i, setI] = useState(() => Math.floor(Math.random() * TIPS.length))
+  useEffect(() => {
+    const t = setInterval(() => setI((n) => (n + 1) % TIPS.length), 15000)
+    return () => clearInterval(t)
+  }, [])
   return (
     <div className="mascot flex items-end gap-3 mb-4">
       <Sprite name="creeper" size={64} className="bob" title="Creeper mascot" />
-      <div className="bubble bg-white p-2 text-sm">{tip}</div>
+      <div key={i} className="bubble bg-white p-2 text-sm page-in" aria-live="polite">{TIPS[i]}</div>
     </div>
   )
 }
