@@ -7,6 +7,7 @@ export const UniversitySchema = z.object({
   name: z.string(),
   city: z.string(),
   state: z.string(),
+  group: z.enum(['ivy', 'peer']),
   control: z.enum(['public', 'private-nonprofit']),
   url: z.string().nullable(),
   size: num,
@@ -60,3 +61,5 @@ export type SchoolsEntry = z.infer<typeof SchoolsEntrySchema>
 export const DeadlinesFile = z.array(DeadlineEntrySchema)
 export const RankingsFile = z.array(RankingEntrySchema)
 export const SchoolsFile = z.array(SchoolsEntrySchema)
+
+export const TopSchoolsFile = z.array(z.object({ id: z.number(), name: z.string(), group: z.enum(['ivy', 'peer']) }))

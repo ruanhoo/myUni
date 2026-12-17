@@ -3,7 +3,7 @@ import { applyFilters, classify, defaultFilters, toIcs } from './lib'
 import { DeadlineEntrySchema, type University } from './schema'
 
 const u = (o: Partial<University>): University => ({
-  id: 1, name: 'Test U', city: 'Town', state: 'CA', control: 'public', url: null, size: 1000,
+  id: 1, name: 'Test U', group: 'peer', city: 'Town', state: 'CA', control: 'public', url: null, size: 1000,
   admissionRate: 0.5, satMath25: 600, satMath75: 700, satEbrw25: 600, satEbrw75: 700,
   act25: 26, act75: 32, tuitionIn: 1, tuitionOut: 2, netPrice: 10000, gradRate: 0.8, lat: 0, lon: 0, ...o,
 })

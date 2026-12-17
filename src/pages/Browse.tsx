@@ -27,6 +27,9 @@ export default function Browse() {
     <div>
       <div className="grid gap-3 md:grid-cols-3 mb-4 text-sm">
         <input className={input} placeholder="Search name or city" value={f.q} onChange={(e) => set('q', e.target.value)} />
+        <select className={input} value={f.group} onChange={(e) => set('group', e.target.value as Filters['group'])}>
+          <option value="">Ivy League & peers</option><option value="ivy">Ivy League</option><option value="peer">Non-Ivy peers</option>
+        </select>
         <select className={input} value={f.state} onChange={(e) => set('state', e.target.value)}>
           <option value="">All states</option>{states.map((s) => <option key={s}>{s}</option>)}
         </select>

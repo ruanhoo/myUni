@@ -5,7 +5,7 @@ schools/majors, track application deadlines, and export them to your calendar. E
 scores and checklist are stored only in `localStorage`.
 
 ## Features
-- Search and filter ~1,800 four-year US schools (state, public/private, admission rate, SAT, net price)
+- Focused on the 8 Ivy League schools plus 19 non-Ivy peers of similar selectivity (list in `data/curated/top-schools.yaml`); filter by group, state, admission rate, SAT, net price
 - University pages: admissions stats, cost, rankings (with sources), colleges/majors, deadlines
 - Compare up to 4 schools
 - My list with rough reach/target/safety labels from your SAT/ACT
@@ -14,6 +14,7 @@ scores and checklist are stored only in `localStorage`.
 ## Data
 | Data | Source | File |
 |---|---|---|
+| Scope: which schools | Project maintainers | `data/curated/top-schools.yaml` |
 | Stats (admissions, cost, outcomes) | [College Scorecard](https://collegescorecard.ed.gov/data/) (US Dept. of Education) | `public/data/universities.json` (generated) |
 | Deadlines, test policy, platform | Community-curated from official admissions pages | `data/curated/deadlines.yaml` |
 | Rankings | Community-curated, attributed with source/year/URL | `data/curated/rankings.yaml` |
@@ -37,5 +38,5 @@ MIT. Scorecard data is US government public-domain data; ranking publishers' lis
 attributed positions and links.
 
 ## Status
-Early version. University stats cover ~1,800 schools; curated deadlines/schools currently cover only Harvard, Stanford and
+Early version. University stats cover the 27 schools in `top-schools.yaml`; curated deadlines/schools currently cover only Harvard, Stanford and
 Yale (2026-27 cycle) and rankings are empty — **help wanted**, see CONTRIBUTING.md.

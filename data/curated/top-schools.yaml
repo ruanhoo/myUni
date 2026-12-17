@@ -1,0 +1,29 @@
+# Scope of the project: the Ivy League plus non-Ivy peers of comparable selectivity/prestige.
+# The Scorecard fetch and the whole app are limited to these ids. Propose additions via PR.
+- { id: 166027, name: Harvard University, group: ivy }
+- { id: 130794, name: Yale University, group: ivy }
+- { id: 186131, name: Princeton University, group: ivy }
+- { id: 190150, name: Columbia University, group: ivy }
+- { id: 215062, name: University of Pennsylvania, group: ivy }
+- { id: 217156, name: Brown University, group: ivy }
+- { id: 190415, name: Cornell University, group: ivy }
+- { id: 182670, name: Dartmouth College, group: ivy }
+- { id: 243744, name: Stanford University, group: peer }
+- { id: 166683, name: Massachusetts Institute of Technology, group: peer }
+- { id: 110404, name: California Institute of Technology, group: peer }
+- { id: 198419, name: Duke University, group: peer }
+- { id: 144050, name: University of Chicago, group: peer }
+- { id: 147767, name: Northwestern University, group: peer }
+- { id: 162928, name: Johns Hopkins University, group: peer }
+- { id: 227757, name: Rice University, group: peer }
+- { id: 221999, name: Vanderbilt University, group: peer }
+- { id: 152080, name: University of Notre Dame, group: peer }
+- { id: 179867, name: Washington University in St. Louis, group: peer }
+- { id: 211440, name: Carnegie Mellon University, group: peer }
+- { id: 139658, name: Emory University, group: peer }
+- { id: 131496, name: Georgetown University, group: peer }
+- { id: 110635, name: University of California, Berkeley, group: peer }
+- { id: 110662, name: University of California, Los Angeles, group: peer }
+- { id: 170976, name: University of Michigan, group: peer }
+- { id: 234076, name: University of Virginia, group: peer }
+- { id: 123961, name: University of Southern California, group: peer }

@@ -1,10 +1,10 @@
 import type { University } from './schema'
 
 export type Filters = {
-  q: string; state: string; control: '' | University['control']
+  q: string; group: '' | University['group']; state: string; control: '' | University['control']
   maxAdmit: number; minSat: number; maxCost: number
 }
-export const defaultFilters: Filters = { q: '', state: '', control: '', maxAdmit: 100, minSat: 0, maxCost: 100000 }
+export const defaultFilters: Filters = { q: '', group: '', state: '', control: '', maxAdmit: 100, minSat: 0, maxCost: 100000 }
 
 export const sat75 = (u: University) => (u.satMath75 != null && u.satEbrw75 != null ? u.satMath75 + u.satEbrw75 : null)
 export const sat25 = (u: University) => (u.satMath25 != null && u.satEbrw25 != null ? u.satMath25 + u.satEbrw25 : null)
@@ -13,6 +13,7 @@ export function applyFilters(list: University[], f: Filters): University[] {
   const q = f.q.trim().toLowerCase()
   return list.filter((u) => {
     if (q && !`${u.name} ${u.city}`.toLowerCase().includes(q)) return false
+    if (f.group && u.group !== f.group) return false
     if (f.state && u.state !== f.state) return false
     if (f.control && u.control !== f.control) return false
     if (f.maxAdmit < 100 && (u.admissionRate == null || u.admissionRate * 100 > f.maxAdmit)) return false
