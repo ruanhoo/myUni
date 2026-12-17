@@ -1,1 +1,581 @@
-[]
+- id: 144050
+  urls:
+    admissions: https://college.uchicago.edu/
+    academics: https://college.uchicago.edu/academics/programs-study
+  sources:
+  - https://college.uchicago.edu/
+  - https://college.uchicago.edu/academics/programs-study
+  lastVerified: 2026-12-17
+- id: 147767
+  urls:
+    admissions: https://admissions.northwestern.edu/
+    apply: https://admissions.northwestern.edu/apply/
+    financialAid: https://undergradaid.northwestern.edu/
+    academics: https://admissions.northwestern.edu/academics/majors-minors/index.html
+  application:
+    fee: 75
+    feeWaiverNote: Available if the fee would be a hardship
+    interview: No alumni interviews; optional Glimpse video (US) or InitialView (international)
+    financialAidForms:
+    - FAFSA
+    - CSS Profile
+    requirementsNote: Test-optional. Common App or Coalition, one required essay of 300 words or fewer, school report and transcript, one counselor and one teacher recommendation. Music applicants need
+      a Bienen supplement.
+    internationalNote: English proficiency required if English is not the first or primary language (Duolingo, IELTS, TOEFL iBT).
+  sources:
+  - https://admissions.northwestern.edu/apply/requirements.html
+  - https://undergradaid.northwestern.edu/
+  lastVerified: 2026-12-17
+- id: 162928
+  urls:
+    admissions: https://apply.jhu.edu/
+    apply: https://apply.jhu.edu/how-to-apply/application-deadlines-requirements/
+    financialAid: https://apply.jhu.edu/tuition-aid/how-to-apply-for-financial-aid/
+    academics: https://apply.jhu.edu/academics/majors-minors-programs/
+  application:
+    fee: 70
+    feeWaiverNote: Request via Common App/Coalition or JHU's fee waiver form
+    financialAidForms:
+    - FAFSA
+    - CSS Profile
+    requirementsNote: Standardized testing required (self-reported accepted; official scores on enrollment). Personal statement, 350-word Hopkins supplement, two teacher evaluations in different subjects,
+      counselor recommendation, mid-year report.
+    internationalNote: Certification of Finances required; international aid applicants submit the CSS Profile.
+  classProfile:
+    year: 2030
+    applicants: 45956
+    enrolled: 1391
+    source: https://apply.jhu.edu/fast-facts/
+  sources:
+  - https://apply.jhu.edu/how-to-apply/application-deadlines-requirements/
+  - https://apply.jhu.edu/fast-facts/
+  lastVerified: 2026-12-17
+- id: 227757
+  urls:
+    admissions: https://admission.rice.edu/
+    apply: https://admission.rice.edu/apply/first-year-domestic-applicants
+    financialAid: https://financialaid.rice.edu/
+    academics: https://www.rice.edu/departments
+  application:
+    fee: 75
+    feeWaiverNote: Via Common App waiver prompts; automatic for QuestBridge
+    interview: Optional, virtual, with an alumnus or student; not guaranteed
+    financialAidForms:
+    - FAFSA
+    - CSS Profile
+    requirementsNote: SAT/ACT recommended, not required. Common App plus Rice supplement (two 150-word essays and one 500-word essay), transcript, one counselor and two teacher recommendations. Architecture
+      needs a portfolio; Shepherd School of Music needs a prescreening/audition (due Dec 1).
+    internationalNote: English proficiency required unless first language is English (e.g. TOEFL iBT 100 on old scale, IELTS 7.0). Rice is need-aware for international applicants.
+  sources:
+  - https://admission.rice.edu/apply/first-year-domestic-applicants
+  - https://admission.rice.edu/apply/first-year-international-applicants
+  - https://financialaid.rice.edu/
+  lastVerified: 2026-12-17
+- id: 221999
+  urls:
+    admissions: https://admissions.vanderbilt.edu/
+    apply: https://admissions.vanderbilt.edu/apply/first-year-process/
+    financialAid: https://admissions.vanderbilt.edu/financial-aid/
+    academics: https://admissions.vanderbilt.edu/academics/
+  application:
+    fee: 50
+    feeWaiverNote: Via Common App/Coalition; automatic for QuestBridge
+    interview: No interviews; optional Glimpse or InitialView video
+    financialAidForms:
+    - FAFSA
+    - CSS Profile
+    requirementsNote: Test-optional for fall 2027 and 2028, required for fall 2029. Common App or Coalition essay and short answer, transcript, one counselor and two teacher recommendations. Blair School
+      of Music applicants submit a separate Blair application.
+    internationalNote: Vanderbilt is need-aware for international students; aid seekers submit the CSS Profile or ISFAA.
+  sources:
+  - https://admissions.vanderbilt.edu/apply/first-year-process/
+  - https://admissions.vanderbilt.edu/academics/
+  lastVerified: 2026-12-17
+- id: 152080
+  urls:
+    admissions: https://admissions.nd.edu/apply/
+    apply: https://admissions.nd.edu/apply/how-to-apply/
+    financialAid: https://financialaid.nd.edu/
+    academics: https://admissions.nd.edu/why-notre-dame/academics-and-research/
+  application:
+    fee: 85
+    feeWaiverNote: Automatic via the Common App/Coalition fee-waiver option
+    interview: No interviews; optional Glimpse/InitialView video
+    financialAidForms:
+    - FAFSA
+    - CSS Profile
+    requirementsNote: Common App, Coalition (Scoir) or QuestBridge. Writing supplement (150-word essay plus two short answers), one core-subject teacher letter, counselor letter strongly recommended. Test-optional
+      through 2026-27; required again from 2027-28.
+    internationalNote: Need-blind for international undergraduates; aid applicants submit the CSS Profile.
+  classProfile:
+    year: 2030
+    applicants: 36104
+    source: https://admissions.nd.edu/apply/application-considerations/
+  sources:
+  - https://admissions.nd.edu/apply/how-to-apply/
+  - https://admissions.nd.edu/apply/application-considerations/
+  - https://financialaid.nd.edu/
+  lastVerified: 2026-12-17
+- id: 179867
+  urls:
+    admissions: https://admissions.washu.edu/apply/
+    apply: https://admissions.washu.edu/how-to-apply/first-year-us-applicants/
+    academics: https://admissions.washu.edu/academics/
+  application:
+    fee: 75
+    feeWaiverNote: Waived for need-based aid applicants, QuestBridge/LEDA/A Better Chance participants and US veterans
+    financialAidForms:
+    - FAFSA
+    - CSS Profile
+    requirementsNote: Test-optional. Personal essay plus a 250-word response on what you want to study and why; one counselor recommendation, one teacher evaluation. Art applicants need a portfolio.
+    internationalNote: English test required if first language is not English; international aid requested at application via the CSS Profile.
+  classProfile:
+    year: 2030
+    applicants: 33214
+    admitted: 4057
+    enrolled: 1941
+    source: https://admissions.washu.edu/life-at-washu/incoming-class-profile/
+  sources:
+  - https://admissions.washu.edu/how-to-apply/first-year-us-applicants/
+  - https://admissions.washu.edu/life-at-washu/incoming-class-profile/
+  lastVerified: 2026-12-17
+- id: 211440
+  urls:
+    admissions: https://www.cmu.edu/admission/
+    apply: https://www.cmu.edu/admission/admission/undergraduate-admission-requirements
+    financialAid: https://www.cmu.edu/admission/costs-aid
+    academics: https://www.cmu.edu/admission/majors-programs
+  application:
+    fee: 75
+    feeWaiverNote: For applicants meeting a Common App economic-need indicator
+    interview: No admissions interview; Drama/Music audition, Architecture/Art/Design portfolio
+    requirementsNote: Common App only. Essay plus three-question writing supplement, counselor evaluation, one teacher recommendation. Scores required for Computer Science (SAT/ACT); test-flexible for Engineering,
+      Dietrich, Science, Tepper; Fine Arts test-optional.
+    internationalNote: English proficiency required for non-native speakers (e.g. IELTS 7.5, Duolingo 135).
+  sources:
+  - https://www.cmu.edu/admission/admission/undergraduate-admission-requirements
+  - https://www.cmu.edu/admission/majors-programs
+  lastVerified: 2026-12-17
+- id: 139658
+  urls:
+    admissions: https://apply.emory.edu/
+    apply: https://apply.emory.edu/apply/requirements
+    financialAid: https://apply.emory.edu/financial-aid
+    academics: https://apply.emory.edu/academics
+  application:
+    fee: 75
+    feeWaiverNote: Hardship waiver via Common App; automatic for QuestBridge
+    interview: No evaluative interviews; optional InitialView
+    financialAidForms:
+    - FAFSA
+    - CSS Profile
+    requirementsNote: Test-optional for 2026-27. Common App essay and short answers, core-subject teacher evaluations, counselor report and transcript.
+    internationalNote: TOEFL, IELTS or Duolingo; need-based aid for only a select group of international students.
+  classProfile:
+    year: 2030
+    applicants: 42873
+    admitted: 3852
+    enrolled: 1507
+    source: https://apply.emory.edu/why-emory/student-profile
+  sources:
+  - https://apply.emory.edu/apply/requirements
+  - https://apply.emory.edu/why-emory/student-profile
+  lastVerified: 2026-12-17
+- id: 131496
+  urls:
+    admissions: https://uadmissions.georgetown.edu/
+    apply: https://uadmissions.georgetown.edu/apply/first-year-applicants/application-requirements-and-forms/
+    financialAid: https://uadmissions.georgetown.edu/financial-aid/
+    academics: https://uadmissions.georgetown.edu/academic-offerings/
+  application:
+    feeWaiverNote: Available on request via the Georgetown Application or Common App
+    interview: Alumni interview offered to as many applicants as possible
+    financialAidForms:
+    - FAFSA
+    - CSS Profile
+    requirementsNote: Official SAT or ACT required. Writing supplement (two 250-word essays, a 650-word essay, a 500-word school-specific essay), counselor and teacher recommendations, mid-year report by
+      Feb 10.
+    internationalNote: Limited need-based aid for non-citizens who request it at application and submit the CSS Profile.
+  sources:
+  - https://uadmissions.georgetown.edu/apply/first-year-applicants/application-requirements-and-forms/
+  - https://uadmissions.georgetown.edu/academic-offerings/
+  lastVerified: 2026-12-17
+- id: 110635
+  urls:
+    admissions: https://admissions.berkeley.edu/
+    apply: https://admissions.berkeley.edu/apply-to-berkeley/first-year-applicants-uc-berkeley/freshmen-requirements/
+    financialAid: https://admissions.berkeley.edu/cost/apply-for-financial-aid/
+    academics: https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/
+  application:
+    interview: None; Berkeley does not review portfolios, senior-year grades or unsolicited materials
+    financialAidForms:
+    - FAFSA
+    - California Dream Act Application
+    requirementsNote: Test-free (SAT/ACT not considered). Four of eight Personal Insight Questions plus A-G coursework. Supplemental forms for M.E.T., Global Management and Spieker Business programs. Aid
+      deadline March 2.
+    internationalNote: International students are ineligible for federal, state and need-based university aid.
+  sources:
+  - https://admissions.berkeley.edu/apply-to-berkeley/first-year-applicants-uc-berkeley/freshmen-requirements/
+  - https://admissions.berkeley.edu/cost/apply-for-financial-aid/
+  lastVerified: 2026-12-17
+- id: 110662
+  urls:
+    admissions: https://admission.ucla.edu/
+    apply: https://admission.ucla.edu/apply/first-year/first-year-requirements
+    financialAid: https://admission.ucla.edu/tuition-aid/financial-aid-and-scholarships
+    academics: https://admission.ucla.edu/apply/majors
+  application:
+    interview: None offered
+    financialAidForms:
+    - FAFSA
+    - California Dream Act Application
+    requirementsNote: SAT/ACT not considered. Four of eight personal insight questions (350 words each); letters of recommendation neither required nor accepted. Some majors (arts, music, film, theater,
+      nursing) need a supplemental application, audition or portfolio.
+    internationalNote: English proficiency required with fewer than 3 years of English instruction; no aid for non-citizen, non-permanent-resident undergraduates.
+  sources:
+  - https://admission.ucla.edu/apply/first-year/first-year-requirements
+  - https://admission.ucla.edu/apply/majors
+  lastVerified: 2026-12-17
+- id: 234076
+  urls:
+    admissions: https://www.virginia.edu/admission/
+    academics: https://www.virginia.edu/academics/
+  sources:
+  - https://www.virginia.edu/admission/
+  - https://www.virginia.edu/academics/
+  lastVerified: 2026-12-17
+- id: 123961
+  urls:
+    admissions: https://admission.usc.edu/
+    apply: https://admission.usc.edu/apply/first-year/
+    financialAid: https://financialaid.usc.edu/undergraduates/prospective/students.html
+    academics: https://admission.usc.edu/admitted-students/department-directory/
+  application:
+    feeWaiverNote: Hardship waiver via the Common App Profile section
+    interview: No admission interviews; some schools audition or interview for their own requirements
+    financialAidForms:
+    - FAFSA
+    - CSS Profile
+    requirementsNote: Test-optional. One counselor or teacher letter, transcripts, mid-year report, Common App essay and USC short responses. Some majors need a portfolio, resume, writing samples or audition.
+    internationalNote: English proficiency exam required if native language is not English; no need-based aid for international applicants.
+  sources:
+  - https://admission.usc.edu/apply/first-year/
+  - https://financialaid.usc.edu/undergraduates/prospective/students.html
+  lastVerified: 2026-12-17
+- id: 190415
+  urls:
+    admissions: https://admissions.cornell.edu/apply
+    apply: https://admissions.cornell.edu/how-to-apply/first-year-applicants
+    financialAid: https://finaid.cornell.edu
+    academics: https://admissions.cornell.edu/academics/colleges-schools-and-academic-areas-interest
+  application:
+    fee: 85
+    feeWaiverNote: Available if the fee is a financial burden and you plan to seek aid; applied automatically via Common App answers
+    financialAidForms:
+    - CSS Profile
+    - FAFSA
+    requirementsNote: Common App plus Cornell supplement (college-specific essays), transcript, school report, counselor recommendation, two teacher recommendations, SAT or ACT. Some programs need a portfolio
+      or design supplement.
+    internationalNote: English proficiency required for international applicants (approved exam scores). International admission is need-aware (US is need-blind). International aid applicants use the CSS
+      Profile and must apply by the admission deadline or become ineligible for aid later; FAFSA is not for you.
+  sources:
+  - https://admissions.cornell.edu/how-to-apply/first-year-applicants
+  - https://admissions.cornell.edu/academics/majors
+  - https://finaid.cornell.edu/first-year-and-transfer-students-us
+  lastVerified: 2026-12-17
+- id: 182670
+  urls:
+    admissions: https://admissions.dartmouth.edu/
+    apply: https://admissions.dartmouth.edu/apply/apply-dartmouth
+    financialAid: https://admissions.dartmouth.edu/afford/how-aid-works
+    academics: https://admissions.dartmouth.edu/academics/areas-study
+  application:
+    feeWaiverNote: Fee or fee waiver is required; amount not found on the page. QuestBridge finalists have the fee waived.
+    interview: Optional alumni interview by invitation
+    financialAidForms:
+    - CSS Profile
+    requirementsNote: Common App, Dartmouth Writing Supplement, school report with transcript and counselor evaluation, two teacher evaluations, SAT or ACT, mid-year report.
+    internationalNote: English proficiency exam required if English is not your first language and your schooling has not been in English for at least two years. International aid applicants use the CSS
+      Profile (code 3351) plus parental tax documents via IDOC; no FAFSA. Dartmouth meets full demonstrated need regardless of citizenship.
+  sources:
+  - https://admissions.dartmouth.edu/apply/apply-dartmouth
+  - https://admissions.dartmouth.edu/afford/how-aid-works
+  - https://admissions.dartmouth.edu/afford/apply-financial-aid
+  lastVerified: 2026-12-17
+- id: 243744
+  urls:
+    admissions: http://admission.stanford.edu/apply/
+    apply: https://admission.stanford.edu/apply/first-year/
+    financialAid: https://financialaid.stanford.edu/undergrad/
+  application:
+    fee: 100
+    feeWaiverNote: Answer Yes to the Common App fee waiver question; counselor verifies online
+    interview: Optional alumni interview by invitation only
+    financialAidForms:
+    - CSS Profile
+    - IDOC
+    requirementsNote: Common App, ACT or SAT, counselor letter with School Report, two academic teacher letters, transcript plus midyear transcript.
+    internationalNote: No English proficiency exam required, but scores may be self-reported. Stanford meets full demonstrated need regardless of citizenship; for non-US citizens, requesting aid is a factor
+      in admission and cannot be requested later.
+  classProfile:
+    year: 2026
+    enrolled: 1863
+    source: https://admission.stanford.edu/apply/overview/class-profile.html
+  sources:
+  - https://admission.stanford.edu/apply/first-year/
+  - https://admission.stanford.edu/apply/first-year/fee.html
+  - https://admission.stanford.edu/apply/international/
+  - https://financialaid.stanford.edu/undergrad/apply/index.html
+  lastVerified: 2026-12-17
+- id: 166683
+  urls:
+    admissions: https://mitadmissions.org/apply/
+    apply: https://mitadmissions.org/apply/firstyear/deadlines-requirements/
+    financialAid: https://mitadmissions.org/afford/cost-aid-basics/how-to-apply-for-aid/
+    academics: https://mitadmissions.org/discover/the-mit-education/majors-minors/
+  application:
+    fee: 75
+    feeWaiverNote: A waiver is available (see MIT's fee FAQ)
+    interview: Educational Council interview when a volunteer is available; waived with no adverse effect if none
+    financialAidForms:
+    - CSS Profile
+    - IDOC tax documents
+    requirementsNote: Application form (essays, activities, academics), school report with transcript, two teacher letters (one math/science, one humanities/social science/language), SAT or ACT. Early Action
+      Nov 1, Regular Action Jan 4.
+    internationalNote: English proficiency exam strongly recommended if you have used English for under five years or it is not spoken at home or school. International and domestic status do not affect
+      the aid offered. International aid applicants file the CSS Profile plus parental tax documents via IDOC, no FAFSA.
+  classProfile:
+    year: 2026
+    applicants: 28349
+    admitted: 1318
+    enrolled: 1127
+    source: https://mitadmissions.org/apply/process/stats/
+  sources:
+  - https://mitadmissions.org/apply/firstyear/deadlines-requirements/
+  - https://mitadmissions.org/apply/firstyear/international/
+  - https://mitadmissions.org/apply/process/stats/
+  lastVerified: 2026-12-17
+- id: 110404
+  urls:
+    admissions: https://www.admissions.caltech.edu/
+    apply: https://www.admissions.caltech.edu/apply/first-year-applicants/application-requirements
+    financialAid: https://www.admissions.caltech.edu/afford
+    academics: https://www.admissions.caltech.edu/why-caltech/academics/majors-minors
+  application:
+    fee: 85
+    feeWaiverNote: Waiver for applicants seeking aid for whom the fee is a hardship; QuestBridge applicants are never charged
+    requirementsNote: Common App or QuestBridge. SAT or ACT required; AP or IB results must be reported. Supplemental essays, one STEM and one humanities/social science teacher recommendation, school report,
+      transcripts for grades 9-11, mid-year report.
+    internationalNote: Duolingo, IELTS or TOEFL required unless English is native or the main language of school instruction (minimums IELTS 7, Duolingo 130). Admission is need-aware for international applicants.
+      Aid must be requested at application via the International Financial Aid Statement of Intent; Caltech meets 100% of demonstrated need.
+  sources:
+  - https://www.admissions.caltech.edu/apply/first-year-applicants/application-requirements
+  - https://www.admissions.caltech.edu/apply/first-year-applicants/international-applicants
+  - https://www.admissions.caltech.edu/apply/first-year-applicants/first-year-application-fee-and-waiver
+  lastVerified: 2026-12-17
+- id: 198419
+  urls:
+    admissions: https://admissions.duke.edu/
+    apply: https://admissions.duke.edu/apply/
+    financialAid: https://financialaid.duke.edu/
+    academics: https://admissions.duke.edu/academic-possibilities/
+  application:
+    fee: 85
+    feeWaiverNote: Request a waiver through the Common App; counselor endorses via email invitation
+    interview: Optional virtual alumni interview by invitation only
+    financialAidForms:
+    - CSS Profile
+    requirementsNote: Test-optional. Common App essay plus 'Why Duke' and 'Communities' essays (250 words each). Counselor plus two teacher recommendations, transcript and midyear grades.
+    internationalNote: No separate application. English proficiency tests recommended, not required, for non-native speakers (TOEFL 100, IELTS 7, Duolingo 130). Need-based aid for foreign citizens is more
+      selective and must be requested in the first-year application.
+  sources:
+  - https://admissions.duke.edu/apply/
+  - https://admissions.duke.edu/academic-possibilities/
+  - https://financialaid.duke.edu/
+  lastVerified: 2026-12-17
+- id: 166027
+  urls:
+    admissions: https://college.harvard.edu/admissions
+    apply: https://college.harvard.edu/admissions/apply/application-requirements
+    financialAid: https://college.harvard.edu/financial-aid
+    academics: https://college.harvard.edu/academics/liberal-arts-sciences/concentrations
+  application:
+    fee: 95
+    feeWaiverNote: 'Waived for hardship through the Common App: confirm an economic-need indicator, answer Yes to the waiver prompt, and sign. Requesting a waiver does not disadvantage the application.'
+    interview: Alumni interviews offered as widely as possible; not every applicant is interviewed and no interview does not hurt candidacy
+    financialAidForms:
+    - CSS Profile
+    - IDOC
+    - FAFSA (US citizens/permanent residents/eligible non-citizens only)
+    - parent and student tax returns via IDOC
+    requirementsNote: 'Common App plus Harvard supplement with five short-answer questions (150 words each). SAT or ACT required (AP/IB/A-Level/national exam substitution only in exceptional cases). Two
+      teacher evaluations, Secondary School Report with counselor letter and transcript, and Midyear Report required. Deadlines: Nov 1 Restrictive Early Action, Jan 1 Regular Decision.'
+    internationalNote: No English proficiency exam required (TOEFL/IELTS/Duolingo may be submitted voluntarily but do not satisfy the SAT/ACT requirement). Aid is offered on the same basis as for US students
+      and meets full demonstrated need; about 15% of the admitted class is international.
+  classProfile:
+    year: 2026
+    applicants: 55104
+    admitted: 2037
+    enrolled: 1648
+    source: https://college.harvard.edu/admissions/admissions-statistics
+  sources:
+  - https://college.harvard.edu/admissions
+  - https://college.harvard.edu/admissions/apply/application-requirements
+  - https://college.harvard.edu/admissions/apply/international-applicants
+  - https://college.harvard.edu/admissions/admissions-statistics
+  - https://college.harvard.edu/financial-aid
+  - https://college.harvard.edu/financial-aid/apply-financial-aid
+  - https://college.harvard.edu/financial-aid/apply-financial-aid/prospective-students
+  - https://college.harvard.edu/resources/faq
+  - https://college.harvard.edu/academics/fields-study
+  - https://college.harvard.edu/academics/liberal-arts-sciences/concentrations
+  lastVerified: 2026-12-17
+- id: 130794
+  urls:
+    admissions: https://admissions.yale.edu/
+    apply: https://admissions.yale.edu/requirements
+    financialAid: https://admissions.yale.edu/affordability
+    academics: https://admissions.yale.edu/majors
+  application:
+    fee: 80
+    feeWaiverNote: Yale issues no waivers of its own. Eligibility follows the Common App or Coalition criteria; the QuestBridge application is always free; veterans and active-duty service members get automatic
+      waivers.
+    interview: Not described on admissions pages; the Common Data Set 2025-26 lists the interview as 'considered'
+    financialAidForms:
+    - CSS Profile
+    - FAFSA (US citizens/permanent residents only)
+    - parent and student tax returns via IDOC
+    requirementsNote: 'One platform only: Common App, Coalition on SCOIR, or QuestBridge. ACT or SAT required (self-reported). Two teacher recommendations (recent core academic subjects) and one counselor
+      letter, School Report with transcript, Mid-Year Report. Essays: 2 Yale-specific short answers, 3 ''short takes'' (200 characters each) and one 400-word-or-fewer essay (Common App/Coalition). Deadlines:
+      Nov 1 Single-Choice Early Action, Jan 2 Regular Decision.'
+    internationalNote: Non-native speakers without at least two years of English-medium secondary schooling must submit TOEFL, IELTS, Cambridge, DET or InitialView. Need-blind for all applicants; meets
+      100% of demonstrated need regardless of citizenship; international Early Action aid documents due Dec 1.
+  classProfile:
+    year: 2025
+    applicants: 50264
+    admitted: 2387
+    enrolled: 1633
+    source: https://oir.yale.edu/sites/default/files/yale_cds_2025-26_md_20260616.pdf
+  sources:
+  - https://admissions.yale.edu/
+  - https://admissions.yale.edu/apply
+  - https://admissions.yale.edu/requirements
+  - https://admissions.yale.edu/essay-topics
+  - https://admissions.yale.edu/international
+  - https://admissions.yale.edu/affordability
+  - https://admissions.yale.edu/majors
+  - https://oir.yale.edu/common-data-set
+  - https://oir.yale.edu/sites/default/files/yale_cds_2025-26_md_20260616.pdf
+  lastVerified: 2026-12-17
+- id: 186131
+  urls:
+    admissions: https://admission.princeton.edu/
+    apply: https://admission.princeton.edu/apply/application-checklist
+    financialAid: https://admission.princeton.edu/cost-aid
+    academics: https://admission.princeton.edu/academics/degrees-departments
+  application:
+    feeWaiverNote: Fee amount not stated on any page I loaded. Waiver via Common App (counselor approval) or Princeton, ACT, College Board or NACAC waiver; low-income and current/former US military applicants
+      qualify for Princeton's own waiver with no counselor sign-off. Requesting a waiver does not disadvantage the application.
+    interview: Optional alumni interview (30-45 minute informal conversation) after the application is received; not guaranteed, depends on alumni availability; no on-campus interviews; QuestBridge Match
+      applicants cannot interview
+    financialAidForms:
+    - PFAA (Princeton Financial Aid Application)
+    - FAFSA
+    - parent 2025 federal tax return and W-2s
+    - noncustodial parent form or waiver request
+    requirementsNote: 'Common App plus Princeton-specific Questions; graded written paper (history or English preferred); two teacher recommendations and a counselor recommendation; School Report, transcript,
+      Midyear Report. Testing optional for fall 2026 and 2027 entry, required again for fall 2028 entry. Deadlines: Nov 1 single-choice early action, Jan 1 regular decision.'
+    internationalNote: English test (TOEFL, IELTS Academic, Duolingo, or PTE Academic) required for non-native speakers without at least three years at an English-medium secondary school. Need-blind, meets
+      100% of demonstrated need with grants for international students; the Net Price Calculator is limited to US and Canada residents.
+  classProfile:
+    year: 2026
+    enrolled: 1414
+    source: https://admission.princeton.edu/apply/admission-statistics
+  sources:
+  - https://admission.princeton.edu/
+  - https://admission.princeton.edu/apply/application-checklist
+  - https://admission.princeton.edu/apply/first-year-application-dates-deadlines
+  - https://admission.princeton.edu/apply/international-students
+  - https://admission.princeton.edu/apply/admission-statistics
+  - https://admission.princeton.edu/cost-aid
+  - https://admission.princeton.edu/cost-aid/fees-payment-options
+  - https://admission.princeton.edu/faqs
+  - https://admission.princeton.edu/academics/degrees-departments
+  lastVerified: 2026-12-17
+- id: 215062
+  urls:
+    admissions: https://admissions.upenn.edu/
+    apply: https://admissions.upenn.edu/how-to-apply/first-year-applicants/application-requirements
+    financialAid: https://admissions.upenn.edu/affording-penn/financial-aid
+    academics: https://admissions.upenn.edu/academics/exploring-academics/majors-minors
+  application:
+    fee: 75
+    feeWaiverNote: Available if the fee is a significant burden; request in the fee waiver section of the Common App or Coalition Application.
+    interview: Not found on pages loaded
+    financialAidForms:
+    - CSS Profile
+    - FAFSA (US citizens/permanent residents)
+    - federal tax returns (or tax return/earnings statement for others)
+    requirementsNote: Common App, Coalition or QuestBridge. SAT or ACT required (self-reported accepted). Penn short answers (a thank-you note, 50-200 words; community at Penn, 50-200 words; plus a school-specific
+      prompt) and a personal statement. One counselor and one core-subject teacher recommendation required, optional second teacher or community supporter. Early Decision is binding (Nov 1, 2026); Regular
+      Decision Jan 5, 2027; aid forms due Nov 6 (ED) or Feb 1 (RD).
+    internationalNote: 'English proficiency test required unless English is the native language or main language of instruction for at least three years: TOEFL iBT, IELTS Academic, or Duolingo (tests taken
+      on or after April 1, 2025). Need-aware for international applicants but meets 100% of demonstrated need for admitted aid recipients; aid must be requested at application.'
+  sources:
+  - https://admissions.upenn.edu/
+  - https://admissions.upenn.edu/how-to-apply/first-year-applicants
+  - https://admissions.upenn.edu/how-to-apply/first-year-applicants/application-requirements
+  - https://admissions.upenn.edu/how-to-apply/international-applicants
+  - https://admissions.upenn.edu/affording-penn/financial-aid
+  - https://admissions.upenn.edu/affording-penn/international-aid
+  - https://admissions.upenn.edu/academics/four-schools
+  - https://admissions.upenn.edu/academics/exploring-academics
+  - https://admissions.upenn.edu/academics/exploring-academics/majors-minors
+  - https://admissions.upenn.edu/academics/four-schools/penn-engineering
+  - https://admissions.upenn.edu/academics/four-schools/wharton
+  lastVerified: 2026-12-17
+- id: 217156
+  urls:
+    admissions: https://admission.brown.edu/
+    apply: https://admission.brown.edu/apply/how-apply
+    financialAid: https://admission.brown.edu/tuition-aid
+    academics: https://www.brown.edu/undergraduate_concentrations
+  application:
+    fee: 80
+    feeWaiverNote: Automatic waiver for free/reduced-lunch eligible or enrolled students, TRIO or low-income program participants, college-access org members, STARS@Brown fly-in participants, and Providence
+      public high school seniors (select the Brown fee waiver in the Common App Brown Questions section). Others can attach a College Board or NACAC form or a counselor letter sent to documents@brown.edu.
+    interview: Not mentioned on pages loaded
+    financialAidForms:
+    - CSS Profile
+    - FAFSA (US citizens/permanent residents)
+    - tax documents if prompted after the CSS Profile
+    requirementsNote: 'Common App plus Brown questions: four essays (150-250, 150-250, 100-150 and 100-150 words); PLME and Brown|RISD add program essays. SAT or ACT required since the 2024-25 cycle, superscored,
+      no minimum. Counselor recommendation plus School Report, two teacher recommendations, transcript, Midyear and Final Reports. Deadlines: Early Decision Nov 1, Regular Decision Jan 5; aid forms Nov
+      2, 2026 (ED) and Feb 1, 2027 (RD).'
+    internationalNote: English proficiency testing is highly recommended for applicants whose first, home or instructional language was not English; TOEFL, IELTS, Duolingo, Pearson or Cambridge accepted
+      (typical minimums TOEFL iBT 5.5 on the new scale, IELTS 8.0, Duolingo 130). Need-blind for international students and meets full demonstrated need starting with the Class of 2029; about 14% of students
+      are from abroad.
+  classProfile:
+    year: 2026
+    applicants: 47944
+    admitted: 2687
+    enrolled: 1723
+    source: https://admission.brown.edu/explore/brown-admission-numbers
+  sources:
+  - https://admission.brown.edu/
+  - https://admission.brown.edu/first-year
+  - https://admission.brown.edu/apply/how-apply
+  - https://admission.brown.edu/first-year/application-checklist
+  - https://admission.brown.edu/first-year/standardized-tests
+  - https://admission.brown.edu/international
+  - https://admission.brown.edu/international/english-proficiency
+  - https://admission.brown.edu/international/financial-aid
+  - https://admission.brown.edu/tuition-aid
+  - https://admission.brown.edu/tuition-aid/financial-aid
+  - https://admission.brown.edu/explore/academics
+  - https://admission.brown.edu/explore/brown-admission-numbers
+  - https://www.brown.edu/undergraduate_concentrations
+  lastVerified: 2026-12-17
+- id: 170976
+  NOT_RETRIEVABLE: All umich.edu pages returned 403; no data collected
+  lastVerified: 2026-12-17

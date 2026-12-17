@@ -40,3 +40,7 @@ attributed positions and links.
 ## Status
 Early version. University stats cover the 27 schools in `top-schools.yaml`; curated deadlines/schools currently cover only Harvard, Stanford and
 Yale (2026-27 cycle) and rankings are empty — **help wanted**, see CONTRIBUTING.md.
+
+## Personalization
+
+The app is tuned for an international applicant (a Canadian citizen living outside the US): costs show non-resident tuition rather than in-state tuition or US net price, FAFSA/state aid are flagged as not applicable, and each school's international-applicant note (English tests, need-blind vs need-aware, CSS Profile) is highlighted. Fork and adjust `intlTuition` in `src/lib.ts` and the notes in `src/pages/Detail.tsx` for other situations.

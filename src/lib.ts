@@ -26,7 +26,7 @@ export function applyFilters(list: University[], f: Filters): University[] {
     if (f.control && u.control !== f.control) return false
     if (f.maxAdmit < 100 && (u.admissionRate == null || u.admissionRate * 100 > f.maxAdmit)) return false
     if (f.minSat > 0 && (sat75(u) == null || sat75(u)! < f.minSat)) return false
-    if (f.maxCost < 100000 && (u.netPrice == null || u.netPrice > f.maxCost)) return false
+    if (f.maxCost < 100000 && (intlTuition(u) == null || (intlTuition(u) as number) > f.maxCost)) return false
     return true
   })
 }
@@ -63,3 +63,6 @@ export function toIcs(events: { uid: string; date: string; title: string; descri
   lines.push('END:VCALENDAR')
   return lines.join('\r\n') + '\r\n'
 }
+
+/** Sticker tuition for an applicant with no US residency: out-of-state rate at publics, flat rate at privates. */
+export const intlTuition = (u: { tuitionIn: number | null; tuitionOut: number | null }): number | null => u.tuitionOut ?? u.tuitionIn

@@ -1,6 +1,8 @@
 import { Link, useParams } from 'react-router-dom'
 import { useState } from 'react'
 import { useApp } from '../App'
+import { intlTuition } from '../lib'
+import { familyOf } from '../taxonomy'
 import { admitRate, Bar, LineChart, yield_ } from '../components'
 
 const pct = (n: number | null) => (n == null ? '—' : `${(n * 100).toFixed(0)}%`)
@@ -9,6 +11,7 @@ const usd = (n: number | null) => (n == null ? '—' : `$${n.toLocaleString()}`)
 export default function Detail() {
   const { universities, deadlines, rankings, schools, profiles, history, majors, list, toggleList, compare, toggleCompare } = useApp()
   const [allMajors, setAllMajors] = useState(false)
+  const [byField, setByField] = useState(false)
   const id = Number(useParams().id)
   const u = universities.find((x) => x.id === id)
   if (!u) return <p>University not found. <Link className="text-blue-700" to="/">Back</Link></p>
@@ -38,16 +41,16 @@ export default function Detail() {
         {stat('SAT Math mid-50%', u.satMath25 != null ? `${u.satMath25}–${u.satMath75}` : '—')}
         {stat('SAT EBRW mid-50%', u.satEbrw25 != null ? `${u.satEbrw25}–${u.satEbrw75}` : '—')}
         {stat('ACT mid-50%', u.act25 != null ? `${u.act25}–${u.act75}` : '—')}{stat('Graduation rate (6yr)', pct(u.gradRate))}
-        {stat('Tuition in/out-of-state', `${usd(u.tuitionIn)} / ${usd(u.tuitionOut)}`)}{stat('Avg net price', usd(u.netPrice))}
+        {stat('Tuition for you (non-resident)', usd(intlTuition(u)))}{stat('Tuition if state resident', usd(u.tuitionIn))}
       </section>
       {pf && (pf.application.fee != null || pf.application.requirementsNote) && (
         <section><h2>Application info</h2>
           <div className="bg-white p-3 text-sm space-y-1">
             {pf.application.fee != null && <p>Application fee: ${pf.application.fee}{pf.application.feeWaiverNote && ` — ${pf.application.feeWaiverNote}`}</p>}
             {pf.application.interview && <p>Interview: {pf.application.interview}</p>}
-            {pf.application.financialAidForms.length > 0 && <p>Financial aid forms: {pf.application.financialAidForms.join(', ')}</p>}
+            {pf.application.financialAidForms.length > 0 && <p>Financial aid forms: {pf.application.financialAidForms.filter((x) => !/fafsa|dream/i.test(x)).join(', ') || 'see school'} <span className="text-slate-500">(FAFSA / state aid are for US citizens and permanent residents, not you)</span></p>}
             {pf.application.requirementsNote && <p>Requirements: {pf.application.requirementsNote}</p>}
-            {pf.application.internationalNote && <p>International: {pf.application.internationalNote}</p>}
+            {pf.application.internationalNote && <p className="bg-yellow-100 border-2 border-yellow-700 p-2"><b>For you (Canadian citizen applying from outside the US):</b> {pf.application.internationalNote} Canadian transcripts: submit your provincial school transcript and any AP/IB results. Applicants from Quebec or whose schooling was not in English may need an English test.</p>}
             {pf.classProfile && <p>Class profile {pf.classProfile.year}: {[pf.classProfile.applicants && `${pf.classProfile.applicants.toLocaleString()} applied`, pf.classProfile.admitted && `${pf.classProfile.admitted.toLocaleString()} admitted`, pf.classProfile.enrolled && `${pf.classProfile.enrolled.toLocaleString()} enrolled`].filter(Boolean).join(' · ')} (<a className="text-blue-700" href={pf.classProfile.source} target="_blank" rel="noreferrer">source</a>)</p>}
             <p className="text-slate-500">Verified {pf.lastVerified} from official pages. Confirm on the school's site before applying.</p>
           </div>
@@ -69,9 +72,14 @@ export default function Detail() {
       {mj.length > 0 && (
         <section><h2>Majors by bachelor's degrees awarded (latest year)</h2>
           <div className="bg-white p-3 text-sm">
+            <label className="block mb-2"><input type="checkbox" checked={byField} onChange={(e) => setByField(e.target.checked)} /> Group by field of study</label>
+            {byField ? Object.entries(mj.reduce<Record<string, typeof mj>>((g, m) => { (g[familyOf(m.cip)] ||= []).push(m); return g }, {})).map(([fam, rows]) => (
+              <details key={fam} className="border-t py-1"><summary>{fam} — {rows.reduce((t, r) => t + r.awards, 0)} degrees</summary>
+                <ul className="pl-4">{rows.map((m) => <li key={m.cip}>{m.title}: {m.awards}</li>)}</ul></details>))
+              : <>
             <table className="w-full"><tbody>{(allMajors ? mj : mj.slice(0, 12)).map((m) => <tr key={m.cip} className="border-t"><td className="py-1">{m.title}</td><td className="w-20 text-right">{m.awards}</td><td className="pl-3"><Bar value={m.awards} max={mj[0].awards} /></td></tr>)}</tbody></table>
             {mj.length > 12 && <button className="mt-2" onClick={() => setAllMajors(!allMajors)}>{allMajors ? 'Show fewer' : `Show all ${mj.length}`}</button>}
-            <p className="text-xs text-slate-500 mt-2">Source: College Scorecard / IPEDS completions. Degrees awarded per field is a proxy for how large each major is.</p>
+            <p className="text-xs text-slate-500 mt-2">Source: College Scorecard / IPEDS completions. Degrees awarded per field is a proxy for how large each major is.</p></>}
           </div>
         </section>)}
       <section><h2>Application deadlines</h2>

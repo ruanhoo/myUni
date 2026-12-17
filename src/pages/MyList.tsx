@@ -4,10 +4,10 @@ import { useLocal } from '../data'
 import { classify, toIcs } from '../lib'
 
 const CHECKLIST = [
-  'Build a school list (reach / target / safety)', 'Take SAT/ACT (or confirm test-optional policy)',
+  'Build a school list (reach / target / safety)', 'Take SAT/ACT (or confirm test-optional policy); check if English test applies',
   'Request teacher recommendations', 'Ask counselor for transcript & school report',
   'Draft Common App personal essay', 'Write supplemental essays', 'Compile activities & honors list',
-  'Submit applications before deadlines', 'File FAFSA (and CSS Profile if required)',
+  'Submit applications before deadlines', 'File CSS Profile / school international aid form (FAFSA is not available to you); check need-blind vs need-aware',
   'Send official test scores / mid-year grades', 'Compare financial aid offers', 'Submit enrollment deposit by May 1',
 ]
 const badge = { reach: 'bg-red-100 text-red-800', target: 'bg-yellow-100 text-yellow-800', safety: 'bg-green-100 text-green-800', unknown: 'bg-slate-100 text-slate-600' }

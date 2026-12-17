@@ -56,7 +56,7 @@ export type RankingEntry = z.infer<typeof RankingEntrySchema>
 export const SchoolsEntrySchema = z.object({
   id: z.number(),
   colleges: z.array(z.object({
-    name: z.string(), url: z.string().url().optional(),
+    name: z.string(), url: z.string().url().optional(), category: z.string().optional(),
     departments: z.array(z.string()).default([]), majors: z.array(z.string()).default([]),
     entering: z.number().optional().describe('first-year students entering this college, if officially published'),
     enteringYear: z.number().optional(), note: z.string().optional(),
