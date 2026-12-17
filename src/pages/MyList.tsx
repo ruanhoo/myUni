@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useApp } from '../App'
+import { burst } from '../fx'
+import { Sprite, XpBar } from '../pixel'
 import { useLocal } from '../data'
 import { classify, toIcs } from '../lib'
 
@@ -56,9 +58,11 @@ export default function MyList() {
             <span className="w-24 font-mono">{e.date}</span><span>{e.title}</span></li>)}</ul>}
       </section>
       <section>
-        <h2 className="font-semibold mb-2">Checklist ({done.length}/{CHECKLIST.length})</h2>
+        <h2 className="font-semibold mb-2">Quest log ({done.length}/{CHECKLIST.length})</h2>
+        <XpBar value={done.length} max={CHECKLIST.length} />
+        {done.length === CHECKLIST.length && <p className="my-2"><Sprite name="star" size={20} className="bob" /> All quests complete — achievement unlocked: Application Master!</p>}
         <ul className="bg-white rounded shadow p-3 text-sm space-y-1">{CHECKLIST.map((c) => <li key={c}><label className="flex gap-2">
-          <input type="checkbox" checked={done.includes(c)} onChange={() => setDone(done.includes(c) ? done.filter((x) => x !== c) : [...done, c])} />{c}</label></li>)}</ul>
+          <input type="checkbox" checked={done.includes(c)} onChange={() => { if (!done.includes(c)) burst(done.length + 1 === CHECKLIST.length ? 40 : 10); setDone(done.includes(c) ? done.filter((x) => x !== c) : [...done, c]) }} />{c}</label></li>)}</ul>
       </section>
     </div>
   )

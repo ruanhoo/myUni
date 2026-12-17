@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useApp } from '../App'
+import { Mascot, randomTip, Sprite } from '../pixel'
 import { applyFilters, defaultFilters, intlTuition, sat75, type Filters } from '../lib'
 
 const pct = (n: number | null) => (n == null ? '—' : `${Math.round(n * 100)}%`)
@@ -22,9 +23,11 @@ export default function Browse() {
     return [...r].sort((a, b) => (key[sort](a) < key[sort](b) ? -1 : key[sort](a) > key[sort](b) ? 1 : 0))
   }, [universities, f, sort])
   const set = <K extends keyof Filters>(k: K, v: Filters[K]) => { setF({ ...f, [k]: v }); setLimit(50) }
+  const [tip] = useState(randomTip)
   const input = 'border rounded px-2 py-1 bg-white'
   return (
     <div>
+      <Mascot tip={tip} />
       <div className="grid gap-3 md:grid-cols-3 mb-4 text-sm">
         <input className={input} placeholder="Search name or city" value={f.q} onChange={(e) => set('q', e.target.value)} />
         <select className={input} value={f.group} onChange={(e) => set('group', e.target.value as Filters['group'])}>
@@ -57,12 +60,12 @@ export default function Browse() {
           </tr></thead>
           <tbody>{rows.slice(0, limit).map((u) => (
             <tr key={u.id} className="border-t">
-              <td className="p-2"><Link className="text-blue-700 hover:underline" to={`/u/${u.id}`}>{u.name}</Link></td>
+              <td className="p-2"><Sprite name={u.group === 'ivy' ? 'book' : 'diamond'} size={16} className="nav-ic" title={u.group === 'ivy' ? 'Ivy League' : 'Peer school'} /> <Link className="text-blue-700 hover:underline" to={`/u/${u.id}`}>{u.name}</Link></td>
               <td>{u.state}</td><td>{pct(u.admissionRate)}</td>
               <td>{u.satMath25 != null && u.satEbrw25 != null ? `${u.satMath25 + u.satEbrw25}–${sat75(u)}` : '—'}</td>
               <td>{usd(intlTuition(u))}</td><td>{hasDeadlines.has(u.id) ? '✓' : ''}</td>
               <td className="whitespace-nowrap p-2 space-x-1">
-                <button className="border rounded px-2" onClick={() => toggleList(u.id)}>{list.includes(u.id) ? '★' : '☆'} list</button>
+                <button className="border rounded px-2" onClick={() => toggleList(u.id)}>{list.includes(u.id) ? '♥' : '♡'} list</button>
                 <button className="border rounded px-2" onClick={() => toggleCompare(u.id)}>{compare.includes(u.id) ? '✓' : '+'} compare</button>
               </td>
             </tr>))}</tbody>

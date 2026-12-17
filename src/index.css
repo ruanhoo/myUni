@@ -62,3 +62,51 @@ input[type=checkbox] { accent-color: var(--grass); width: 18px; height: 18px; }
 .bg-yellow-100 { background: var(--gold) !important; color: var(--ink) !important; }
 .bg-green-100 { background: var(--grass) !important; color: #fff !important; }
 .bg-red-100, .bg-yellow-100, .bg-green-100 { padding: 0 8px; }
+
+/* ---------- Life: sprites, clouds, motion ---------- */
+.sprite { display: inline-block; vertical-align: middle; image-rendering: pixelated; }
+.nav-ic { margin-right: 2px; }
+.sky { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.sun { position: absolute; top: 70px; right: 8%; width: 64px; height: 64px; background: var(--gold);
+  box-shadow: 0 0 0 8px #fbe38a, 0 0 0 16px rgba(251,227,138,.45); animation: pulse 4s ease-in-out infinite; }
+.cloud { position: absolute; left: -200px; height: 28px; background: #fff; opacity: .9; animation: drift linear infinite; }
+.cloud::before, .cloud::after { content: ''; position: absolute; background: #fff; }
+.cloud::before { left: 20px; top: -16px; width: 44px; height: 16px; }
+.cloud::after { left: 56px; top: -28px; width: 32px; height: 28px; }
+.c1 { top: 110px; width: 110px; animation-duration: 70s; }
+.c2 { top: 230px; width: 80px; animation-duration: 95s; animation-delay: -40s; transform: scale(.8); }
+.c3 { top: 60px; width: 130px; animation-duration: 120s; animation-delay: -80s; }
+@keyframes drift { to { transform: translateX(calc(100vw + 400px)); } }
+@keyframes pulse { 50% { transform: scale(1.06); } }
+.bob { animation: bob 1.6s steps(4, end) infinite; }
+@keyframes bob { 50% { transform: translateY(-5px); } }
+.spin { animation: spin 1s steps(8, end) infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.page-in { animation: pagein .35s ease-out both; }
+@keyframes pagein { from { opacity: 0; transform: translateY(8px); } }
+.bubble { position: relative; max-width: 28rem; animation: pagein .5s .15s ease-out both; }
+.bubble::before { content: ''; position: absolute; left: -10px; bottom: 12px; border: 6px solid transparent; border-right-color: var(--cream-edge); }
+header a .nav-ic { transition: transform .15s; }
+header a:hover .nav-ic { transform: rotate(-12deg) scale(1.25); }
+header a.pop { animation: pop .45s ease-out; }
+@keyframes pop { 40% { transform: scale(1.25) rotate(-3deg); } }
+tbody tr { transition: background .12s, transform .12s; }
+tbody tr:hover { transform: translateX(2px); }
+section > .bg-white:hover { transform: translateY(-1px); transition: transform .15s; }
+button:hover .sprite, a:hover > .sprite { animation: bob .5s steps(2) 2; }
+
+/* Confetti */
+.confetti { position: fixed; width: 8px; height: 8px; z-index: 50; pointer-events: none; animation: conf .8s ease-out forwards; }
+@keyframes conf { to { transform: translate(var(--dx), calc(var(--dy) + 80px)) rotate(240deg); opacity: 0; } }
+
+/* XP bar */
+.xp { position: relative; height: 22px; background: #3a3646; border: 3px solid var(--ink); margin: 6px 0 10px; }
+.xp-fill { height: 100%; background: repeating-linear-gradient(90deg, var(--grass) 0 12px, var(--grass-light) 12px 14px);
+  transition: width .5s steps(12, end); }
+.xp-label { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-family: 'Press Start 2P', monospace;
+  font-size: .5rem; text-shadow: 1px 1px 0 var(--ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud, .sun, .bob, .spin, .page-in, .bubble, header a.pop, .confetti { animation: none !important; }
+  tbody tr:hover, section > .bg-white:hover { transform: none; }
+}

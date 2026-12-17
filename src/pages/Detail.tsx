@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
 import { useState } from 'react'
 import { useApp } from '../App'
+import { Sprite } from '../pixel'
 import { intlTuition } from '../lib'
 import { familyOf } from '../taxonomy'
 import { admitRate, Bar, LineChart, yield_ } from '../components'
@@ -23,11 +24,11 @@ export default function Detail() {
     <div className="space-y-6">
       <div>
         <Link to="/" className="text-sm text-blue-700">← Browse</Link>
-        <h1 className="text-2xl font-bold">{u.name}</h1>
+        <h1 className="text-2xl font-bold flex items-center gap-3"><Sprite name={u.group === 'ivy' ? 'book' : 'diamond'} size={36} className="bob" />{u.name}</h1>
         <p className="text-slate-600">{u.city}, {u.state} · {u.control === 'public' ? 'Public' : 'Private nonprofit'}
           {u.url && <> · <a className="text-blue-700" href={/^https?:/.test(u.url) ? u.url : `https://${u.url}`} target="_blank" rel="noreferrer">Website</a></>}</p>
         <div className="mt-2 space-x-2 text-sm">
-          <button className="border rounded px-2 bg-white" onClick={() => toggleList(id)}>{list.includes(id) ? '★ In my list' : '☆ Add to list'}</button>
+          <button className="border rounded px-2 bg-white" onClick={() => toggleList(id)}>{list.includes(id) ? '♥ In my list' : '♡ Add to list'}</button>
           <button className="border rounded px-2 bg-white" onClick={() => toggleCompare(id)}>{compare.includes(id) ? '✓ In compare' : '+ Compare'}</button>
         </div>
         <p className="mt-2 text-sm">

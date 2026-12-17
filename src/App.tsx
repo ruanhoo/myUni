@@ -1,5 +1,8 @@
 import { createContext, useContext } from 'react'
+import { useEffect, useState } from 'react'
 import { NavLink, Route, Routes } from 'react-router-dom'
+import { burst } from './fx'
+import { Sprite } from './pixel'
 import { useData, useLocal } from './data'
 import Browse from './pages/Browse'
 import Detail from './pages/Detail'
@@ -19,25 +22,28 @@ export default function App() {
   const [compare, setCompare] = useLocal<number[]>('compare', [])
   const toggle = (set: typeof setList, max: number) => (id: number) =>
     set((l) => (l.includes(id) ? l.filter((x) => x !== id) : l.length >= max ? l : [...l, id]))
+  const [bump, setBump] = useState(0)
+  useEffect(() => { if (bump) { const t = setTimeout(() => setBump(0), 450); return () => clearTimeout(t) } }, [bump])
   const link = ({ isActive }: { isActive: boolean }) =>
     `px-3 py-1 rounded ${isActive ? 'bg-white text-blue-800' : 'text-white hover:bg-blue-700'}`
   return (
     <div className="min-h-screen">
+      <div className="sky" aria-hidden><i className="sun" /><i className="cloud c1" /><i className="cloud c2" /><i className="cloud c3" /></div>
       <header className="bg-blue-800 text-white">
         <div className="max-w-6xl mx-auto px-4 py-3 flex items-center gap-4 flex-wrap">
-          <span className="font-bold text-lg">myUni</span>
+          <span className="font-bold text-lg flex items-center gap-2"><Sprite name="creeper" size={28} className="bob" />myUni</span>
           <nav className="flex gap-2 text-sm">
-            <NavLink to="/" end className={link}>Browse</NavLink>
-            <NavLink to="/compare" className={link}>Compare ({compare.length})</NavLink>
-            <NavLink to="/my-list" className={link}>My list ({list.length})</NavLink>
+            <NavLink to="/" end className={link}><Sprite name="grass" size={16} className="nav-ic" /> Browse</NavLink>
+            <NavLink to="/compare" className={link}><Sprite name="sword" size={16} className="nav-ic" /> Compare ({compare.length})</NavLink>
+            <NavLink to="/my-list" className={(s) => `${link(s)} ${bump ? 'pop' : ''}`}><Sprite name="chest" size={16} className="nav-ic" /> My list ({list.length})</NavLink>
           </nav>
         </div>
       </header>
-      <main className="max-w-6xl mx-auto px-4 py-6">
+      <main className="max-w-6xl mx-auto px-4 py-6 page-in">
         {error && <p className="text-red-700">Failed to load data: {error}</p>}
-        {!data && !error && <p>Loading…</p>}
+        {!data && !error && <p className="flex items-center gap-3"><Sprite name="orb" size={24} className="spin" /> Mining data…</p>}
         {data && (
-          <C.Provider value={{ ...data, list, compare, toggleList: toggle(setList, 200), toggleCompare: toggle(setCompare, 4) }}>
+          <C.Provider value={{ ...data, list, compare, toggleList: (id: number) => { if (!list.includes(id)) { burst(); setBump(1) } toggle(setList, 200)(id) }, toggleCompare: toggle(setCompare, 4) }}>
             <Routes>
               <Route path="/" element={<Browse />} />
               <Route path="/u/:id" element={<Detail />} />
