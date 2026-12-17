@@ -1,14 +1,19 @@
 import { Link, useParams } from 'react-router-dom'
+import { useState } from 'react'
 import { useApp } from '../App'
+import { admitRate, Bar, LineChart, yield_ } from '../components'
 
 const pct = (n: number | null) => (n == null ? '—' : `${(n * 100).toFixed(0)}%`)
 const usd = (n: number | null) => (n == null ? '—' : `$${n.toLocaleString()}`)
 
 export default function Detail() {
-  const { universities, deadlines, rankings, schools, list, toggleList, compare, toggleCompare } = useApp()
+  const { universities, deadlines, rankings, schools, profiles, history, majors, list, toggleList, compare, toggleCompare } = useApp()
+  const [allMajors, setAllMajors] = useState(false)
   const id = Number(useParams().id)
   const u = universities.find((x) => x.id === id)
   if (!u) return <p>University not found. <Link className="text-blue-700" to="/">Back</Link></p>
+  const pf = profiles.find((x) => x.id === id), hist = history[String(id)] ?? [], mj = majors[String(id)] ?? []
+  const link = (href: string | undefined, text: string) => href && <a className="text-blue-700 mr-3" href={href} target="_blank" rel="noreferrer">{text} ↗</a>
   const dl = deadlines.find((x) => x.id === id), rk = rankings.find((x) => x.id === id), sc = schools.find((x) => x.id === id)
   const stat = (k: string, v: string) => <div className="bg-white rounded shadow p-3"><div className="text-xs text-slate-500">{k}</div><div className="font-semibold">{v}</div></div>
   return (
@@ -22,6 +27,11 @@ export default function Detail() {
           <button className="border rounded px-2 bg-white" onClick={() => toggleList(id)}>{list.includes(id) ? '★ In my list' : '☆ Add to list'}</button>
           <button className="border rounded px-2 bg-white" onClick={() => toggleCompare(id)}>{compare.includes(id) ? '✓ In compare' : '+ Compare'}</button>
         </div>
+        <p className="mt-2 text-sm">
+          {link(u.url ? (/^https?:/.test(u.url) ? u.url : `https://${u.url}`) : undefined, 'Website')}
+          {link(pf?.urls.admissions, 'Admissions')}{link(pf?.urls.apply, 'How to apply')}
+          {link(pf?.urls.financialAid, 'Financial aid')}{link(pf?.urls.academics, 'Academics')}
+        </p>
       </div>
       <section className="grid grid-cols-2 md:grid-cols-4 gap-3">
         {stat('Undergrad size', u.size?.toLocaleString() ?? '—')}{stat('Admission rate', pct(u.admissionRate))}
@@ -30,7 +40,41 @@ export default function Detail() {
         {stat('ACT mid-50%', u.act25 != null ? `${u.act25}–${u.act75}` : '—')}{stat('Graduation rate (6yr)', pct(u.gradRate))}
         {stat('Tuition in/out-of-state', `${usd(u.tuitionIn)} / ${usd(u.tuitionOut)}`)}{stat('Avg net price', usd(u.netPrice))}
       </section>
-      <section><h2 className="font-semibold mb-2">Application deadlines</h2>
+      {pf && (pf.application.fee != null || pf.application.requirementsNote) && (
+        <section><h2>Application info</h2>
+          <div className="bg-white p-3 text-sm space-y-1">
+            {pf.application.fee != null && <p>Application fee: ${pf.application.fee}{pf.application.feeWaiverNote && ` — ${pf.application.feeWaiverNote}`}</p>}
+            {pf.application.interview && <p>Interview: {pf.application.interview}</p>}
+            {pf.application.financialAidForms.length > 0 && <p>Financial aid forms: {pf.application.financialAidForms.join(', ')}</p>}
+            {pf.application.requirementsNote && <p>Requirements: {pf.application.requirementsNote}</p>}
+            {pf.application.internationalNote && <p>International: {pf.application.internationalNote}</p>}
+            {pf.classProfile && <p>Class profile {pf.classProfile.year}: {[pf.classProfile.applicants && `${pf.classProfile.applicants.toLocaleString()} applied`, pf.classProfile.admitted && `${pf.classProfile.admitted.toLocaleString()} admitted`, pf.classProfile.enrolled && `${pf.classProfile.enrolled.toLocaleString()} enrolled`].filter(Boolean).join(' · ')} (<a className="text-blue-700" href={pf.classProfile.source} target="_blank" rel="noreferrer">source</a>)</p>}
+            <p className="text-slate-500">Verified {pf.lastVerified} from official pages. Confirm on the school's site before applying.</p>
+          </div>
+        </section>)}
+      {hist.length > 0 && (
+        <section><h2>Historic admissions (first-year, IPEDS)</h2>
+          <div className="grid md:grid-cols-3 gap-3 mb-3">
+            <LineChart label="Applicants" fmt={(y) => y.toLocaleString()} points={hist.filter((r) => r.applicants != null).map((r) => ({ x: r.year, y: r.applicants! }))} />
+            <LineChart label="Admission rate" fmt={(y) => `${(y * 100).toFixed(1)}%`} points={hist.flatMap((r) => { const a = admitRate(r); return a == null ? [] : [{ x: r.year, y: a }] })} />
+            <LineChart label="Yield (enrolled / admitted)" fmt={(y) => `${(y * 100).toFixed(0)}%`} points={hist.flatMap((r) => { const a = yield_(r); return a == null ? [] : [{ x: r.year, y: a }] })} />
+          </div>
+          <div className="bg-white overflow-x-auto"><table className="w-full text-sm"><thead className="text-left"><tr><th>Fall</th><th>Applied</th><th>Admitted</th><th>Enrolled</th><th>Admit %</th><th>SAT mid-50%</th><th>ACT mid-50%</th></tr></thead>
+            <tbody>{[...hist].reverse().map((r) => <tr key={r.year} className="border-t"><td>{r.year}</td><td>{r.applicants?.toLocaleString() ?? '—'}</td><td>{r.admitted?.toLocaleString() ?? '—'}</td><td>{r.enrolled?.toLocaleString() ?? '—'}</td>
+              <td>{admitRate(r) != null ? `${(admitRate(r)! * 100).toFixed(1)}%` : '—'}</td>
+              <td>{r.satMath25 != null && r.satEbrw25 != null ? `${r.satMath25 + r.satEbrw25}–${r.satMath75! + r.satEbrw75!}` : '—'}</td>
+              <td>{r.act25 != null ? `${r.act25}–${r.act75}` : '—'}</td></tr>)}</tbody></table></div>
+          <p className="text-xs text-slate-500 mt-1">Source: NCES IPEDS Admissions survey. Counts cover all first-year applicants, not a single college or major.</p>
+        </section>)}
+      {mj.length > 0 && (
+        <section><h2>Majors by bachelor's degrees awarded (latest year)</h2>
+          <div className="bg-white p-3 text-sm">
+            <table className="w-full"><tbody>{(allMajors ? mj : mj.slice(0, 12)).map((m) => <tr key={m.cip} className="border-t"><td className="py-1">{m.title}</td><td className="w-20 text-right">{m.awards}</td><td className="pl-3"><Bar value={m.awards} max={mj[0].awards} /></td></tr>)}</tbody></table>
+            {mj.length > 12 && <button className="mt-2" onClick={() => setAllMajors(!allMajors)}>{allMajors ? 'Show fewer' : `Show all ${mj.length}`}</button>}
+            <p className="text-xs text-slate-500 mt-2">Source: College Scorecard / IPEDS completions. Degrees awarded per field is a proxy for how large each major is.</p>
+          </div>
+        </section>)}
+      <section><h2>Application deadlines</h2>
         {dl ? (<div className="bg-white rounded shadow p-3 text-sm">
           <table className="w-full mb-2"><thead className="text-left"><tr><th>Round</th><th>Deadline</th><th>Decision</th><th>Note</th></tr></thead>
             <tbody>{dl.rounds.map((r, i) => <tr key={i} className="border-t"><td>{r.type}</td><td>{r.deadline}</td><td>{r.decision ?? '—'}</td><td>{r.note}</td></tr>)}</tbody></table>
@@ -40,16 +84,21 @@ export default function Detail() {
           <p className="text-slate-500">Last verified {dl.lastVerified} · <a className="text-blue-700" href={dl.source} target="_blank" rel="noreferrer">source</a></p>
         </div>) : <p className="text-sm text-slate-600">No curated deadline data yet — check the school's admissions site. Contributions welcome!</p>}
       </section>
-      <section><h2 className="font-semibold mb-2">Rankings</h2>
+      <section><h2>Rankings</h2>
         {rk ? <ul className="bg-white rounded shadow p-3 text-sm list-disc pl-6">{rk.rankings.map((r, i) => <li key={i}>
           <a className="text-blue-700" href={r.url} target="_blank" rel="noreferrer">{r.source} {r.year}</a> — {r.category}{r.rank ? `: #${r.rank}` : ''}</li>)}</ul>
           : <p className="text-sm text-slate-600">No curated ranking yet. Browse published lists:{' '}
             <a className="text-blue-700" href="https://www.usnews.com/best-colleges/rankings/national-universities" target="_blank" rel="noreferrer">U.S. News</a>,{' '}
             <a className="text-blue-700" href="https://www.niche.com/colleges/search/best-colleges/" target="_blank" rel="noreferrer">Niche</a>. Contributions welcome!</p>}
       </section>
-      <section><h2 className="font-semibold mb-2">Schools & majors</h2>
-        {sc ? <ul className="bg-white rounded shadow p-3 text-sm space-y-1">{sc.colleges.map((c) => <li key={c.name}><b>{c.name}</b>{c.majors.length > 0 && `: ${c.majors.join(', ')}`}</li>)}</ul>
-          : <p className="text-sm text-slate-600">No school/major data yet.</p>}
+      <section><h2>Schools, colleges & departments</h2>
+        {sc ? <div className="space-y-3">{sc.colleges.map((c) => <div key={c.name} className="bg-white p-3 text-sm">
+          <p className="font-bold">{c.url ? <a className="text-blue-700" href={c.url} target="_blank" rel="noreferrer">{c.name} ↗</a> : c.name}
+            {c.entering != null && <span className="font-normal text-slate-600"> · ~{c.entering.toLocaleString()} first-years{c.enteringYear ? ` (${c.enteringYear})` : ''}</span>}</p>
+          {c.note && <p className="text-slate-600">{c.note}</p>}
+          {c.departments.length > 0 && <p><b>Departments:</b> {c.departments.join(', ')}</p>}
+          {c.majors.length > 0 && <p><b>Majors:</b> {c.majors.join(', ')}</p>}</div>)}</div>
+          : <p className="text-sm text-slate-600">No school/college data yet.</p>}
       </section>
     </div>
   )

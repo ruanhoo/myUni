@@ -55,13 +55,49 @@ export type RankingEntry = z.infer<typeof RankingEntrySchema>
 
 export const SchoolsEntrySchema = z.object({
   id: z.number(),
-  colleges: z.array(z.object({ name: z.string(), majors: z.array(z.string()).default([]) })),
+  colleges: z.array(z.object({
+    name: z.string(), url: z.string().url().optional(),
+    departments: z.array(z.string()).default([]), majors: z.array(z.string()).default([]),
+    entering: z.number().optional().describe('first-year students entering this college, if officially published'),
+    enteringYear: z.number().optional(), note: z.string().optional(),
+  })),
   url: z.string().url().optional(),
+  sources: z.array(z.string().url()).default([]),
 })
 export type SchoolsEntry = z.infer<typeof SchoolsEntrySchema>
+
+const url = z.string().url().optional()
+export const ProfileEntrySchema = z.object({
+  id: z.number(),
+  urls: z.object({ admissions: url, apply: url, financialAid: url, academics: url }).default({}),
+  application: z.object({
+    fee: z.number().optional(), feeWaiverNote: z.string().optional(), interview: z.string().optional(),
+    financialAidForms: z.array(z.string()).default([]), requirementsNote: z.string().optional(),
+    internationalNote: z.string().optional(),
+  }).default({ financialAidForms: [] }),
+  classProfile: z.object({
+    year: z.number(), applicants: z.number().optional(), admitted: z.number().optional(),
+    enrolled: z.number().optional(), source: z.string().url(),
+  }).optional(),
+  sources: z.array(z.string().url()).default([]),
+  lastVerified: isoDate,
+})
+export type ProfileEntry = z.infer<typeof ProfileEntrySchema>
+export const ProfilesFile = z.array(ProfileEntrySchema)
 
 export const DeadlinesFile = z.array(DeadlineEntrySchema)
 export const RankingsFile = z.array(RankingEntrySchema)
 export const SchoolsFile = z.array(SchoolsEntrySchema)
 
 export const TopSchoolsFile = z.array(z.object({ id: z.number(), name: z.string(), group: z.enum(['ivy', 'peer']), aliases: z.array(z.string()).default([]) }))
+
+export const HistoryRowSchema = z.object({
+  year: z.number(), applicants: num, admitted: num, enrolled: num,
+  satMath25: num, satMath75: num, satEbrw25: num, satEbrw75: num, act25: num, act75: num,
+})
+export type HistoryRow = z.infer<typeof HistoryRowSchema>
+export const HistoryFile = z.record(z.string(), z.array(HistoryRowSchema))
+
+export const MajorRowSchema = z.object({ cip: z.string(), title: z.string(), awards: z.number() })
+export type MajorRow = z.infer<typeof MajorRowSchema>
+export const MajorsFile = z.record(z.string(), z.array(MajorRowSchema))

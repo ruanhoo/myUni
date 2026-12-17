@@ -2,7 +2,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { parse } from 'yaml'
 import { z } from 'zod'
-import { DeadlinesFile, RankingsFile, SchoolsFile, TopSchoolsFile, UniversitySchema } from '../src/schema'
+import { DeadlinesFile, ProfilesFile, RankingsFile, SchoolsFile, TopSchoolsFile, UniversitySchema } from '../src/schema'
 
 const universities = existsSync('public/data/universities.json')
   ? z.array(UniversitySchema).parse(JSON.parse(readFileSync('public/data/universities.json', 'utf8')))
@@ -17,7 +17,7 @@ if (universities.length) writeFileSync('public/data/universities.json', JSON.str
 const known = new Set(universities.map((u) => u.id))
 
 const files = [
-  ['deadlines', DeadlinesFile], ['rankings', RankingsFile], ['schools', SchoolsFile],
+  ['deadlines', DeadlinesFile], ['rankings', RankingsFile], ['schools', SchoolsFile], ['profiles', ProfilesFile],
 ] as const
 
 let failed = false

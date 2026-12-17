@@ -12,6 +12,8 @@
     "lint": "eslint .",
     "test": "vitest run",
     "data:fetch": "tsx scripts/fetch-scorecard.ts",
+    "data:ipeds": "tsx scripts/fetch-ipeds.ts",
+    "data:majors": "tsx scripts/fetch-majors.ts",
     "data:build": "tsx scripts/build-data.ts"
   },
   "dependencies": {
