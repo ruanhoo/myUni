@@ -37,6 +37,7 @@ export const DeadlineEntrySchema = z.object({
   recommendations: z.string().optional(),
   rounds: z.array(DeadlineRoundSchema),
   cycle: z.string().describe('e.g. 2026-27'),
+  yearInferred: z.boolean().default(false).describe('official page shows month/day only; year assigned from current cycle'),
   source: z.string().url(),
   lastVerified: isoDate,
 })

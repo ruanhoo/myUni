@@ -34,6 +34,7 @@ export default function Detail() {
         {dl ? (<div className="bg-white rounded shadow p-3 text-sm">
           <table className="w-full mb-2"><thead className="text-left"><tr><th>Round</th><th>Deadline</th><th>Decision</th><th>Note</th></tr></thead>
             <tbody>{dl.rounds.map((r, i) => <tr key={i} className="border-t"><td>{r.type}</td><td>{r.deadline}</td><td>{r.decision ?? '—'}</td><td>{r.note}</td></tr>)}</tbody></table>
+          {dl.yearInferred && <p className="text-amber-700">⚠ The official page lists month/day only; years are inferred from the current cycle. Confirm on the school's site.</p>}
           <p>Cycle {dl.cycle} · Platform: {dl.platform.join(', ') || '—'} · Tests: {dl.testPolicy}</p>
           {dl.essays && <p>Essays: {dl.essays}</p>}{dl.recommendations && <p>Recommendations: {dl.recommendations}</p>}
           <p className="text-slate-500">Last verified {dl.lastVerified} · <a className="text-blue-700" href={dl.source} target="_blank" rel="noreferrer">source</a></p>
