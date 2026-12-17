@@ -110,3 +110,8 @@ button:hover .sprite, a:hover > .sprite { animation: bob .5s steps(2) 2; }
   .cloud, .sun, .bob, .spin, .page-in, .bubble, header a.pop, .confetti { animation: none !important; }
   tbody tr:hover, section > .bg-white:hover { transform: none; }
 }
+
+/* Header tooltips + logo link */
+th[title], td[title] { cursor: help; text-decoration: underline dotted var(--tan); text-underline-offset: 4px; }
+header a.logo { background: transparent !important; border: 0 !important; padding: 0 !important; }
+header a.logo span.font-bold { text-shadow: 2px 2px 0 var(--cream-edge); }

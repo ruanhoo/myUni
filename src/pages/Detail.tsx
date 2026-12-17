@@ -9,6 +9,17 @@ import { admitRate, Bar, LineChart, yield_ } from '../components'
 const pct = (n: number | null) => (n == null ? '—' : `${(n * 100).toFixed(0)}%`)
 const usd = (n: number | null) => (n == null ? '—' : `$${n.toLocaleString()}`)
 
+const STAT_HELP: Record<string, string> = {
+  'Undergrad size': 'Number of undergraduate students enrolled.',
+  'Admission rate': 'Share of applicants admitted (College Scorecard, latest year).',
+  'SAT Math mid-50%': '25th to 75th percentile of enrolled students on SAT Math.',
+  'SAT EBRW mid-50%': '25th to 75th percentile on SAT Evidence-Based Reading & Writing.',
+  'ACT mid-50%': '25th to 75th percentile of enrolled students on the ACT composite.',
+  'Graduation rate (6yr)': 'Share of first-time students who finish a bachelor\'s within 6 years.',
+  'Tuition for you (non-resident)': 'Sticker tuition and fees at the out-of-state rate; excludes housing and aid.',
+  'Tuition if state resident': 'In-state rate, for reference only; it does not apply to you.',
+}
+
 export default function Detail() {
   const { universities, deadlines, rankings, schools, profiles, history, majors, list, toggleList, compare, toggleCompare } = useApp()
   const [allMajors, setAllMajors] = useState(false)
@@ -19,7 +30,7 @@ export default function Detail() {
   const pf = profiles.find((x) => x.id === id), hist = history[String(id)] ?? [], mj = majors[String(id)] ?? []
   const link = (href: string | undefined, text: string) => href && <a className="text-blue-700 mr-3" href={href} target="_blank" rel="noreferrer">{text} ↗</a>
   const dl = deadlines.find((x) => x.id === id), rk = rankings.find((x) => x.id === id), sc = schools.find((x) => x.id === id)
-  const stat = (k: string, v: string) => <div className="bg-white rounded shadow p-3"><div className="text-xs text-slate-500">{k}</div><div className="font-semibold">{v}</div></div>
+  const stat = (k: string, v: string) => <div className="bg-white rounded shadow p-3"><div className="text-xs text-slate-500" title={STAT_HELP[k]}>{k}</div><div className="font-semibold">{v}</div></div>
   return (
     <div className="space-y-6">
       <div>

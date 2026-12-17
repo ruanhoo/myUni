@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react'
 import { useEffect, useState } from 'react'
-import { NavLink, Route, Routes } from 'react-router-dom'
+import { Link, NavLink, Route, Routes } from 'react-router-dom'
 import { burst } from './fx'
 import { Sprite } from './pixel'
 import { useData, useLocal } from './data'
@@ -31,7 +31,7 @@ export default function App() {
       <div className="sky" aria-hidden><i className="sun" /><i className="cloud c1" /><i className="cloud c2" /><i className="cloud c3" /></div>
       <header className="bg-blue-800 text-white">
         <div className="max-w-6xl mx-auto px-4 py-3 flex items-center gap-4 flex-wrap">
-          <span className="font-bold text-lg flex items-center gap-2"><Sprite name="creeper" size={28} className="bob" />myUni</span>
+          <Link to="/" title="Back to home" className="logo font-bold text-lg flex items-center gap-2"><Sprite name="creeper" size={28} className="bob" /><span className="font-bold">myUni</span></Link>
           <nav className="flex gap-2 text-sm">
             <NavLink to="/" end className={link}><Sprite name="grass" size={16} className="nav-ic" /> Browse</NavLink>
             <NavLink to="/compare" className={link}><Sprite name="sword" size={16} className="nav-ic" /> Compare ({compare.length})</NavLink>

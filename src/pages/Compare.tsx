@@ -7,6 +7,16 @@ import { CATEGORY_CIP, categorizeCollege, CIP_FAMILY, COLLEGE_CATEGORIES, type C
 const pct = (n: number | null) => (n == null ? '—' : `${(n * 100).toFixed(0)}%`)
 const usd = (n: number | null) => (n == null ? '—' : `$${n.toLocaleString()}`)
 
+const HELP: Record<string, string> = {
+  'Admission rate': 'Share of applicants admitted (College Scorecard, latest year).',
+  'SAT Math': 'Math section, 25th to 75th percentile of enrolled students.',
+  'SAT EBRW': 'Evidence-Based Reading & Writing section, 25th to 75th percentile.',
+  ACT: 'ACT composite, 25th to 75th percentile of enrolled students.',
+  'Tuition for you (non-resident)': 'Sticker tuition and fees at the out-of-state rate; excludes housing and aid.',
+  'Graduation rate': 'Share of first-time students who finish a bachelor\'s within 6 years.',
+  'Undergrad size': 'Number of undergraduate students enrolled.',
+}
+
 function Universities() {
   const { universities, compare, toggleCompare } = useApp()
   const us = compare.map((id) => universities.find((u) => u.id === id)!).filter(Boolean)
@@ -25,7 +35,7 @@ function Universities() {
         <thead><tr><th></th>{us.map((u) => <th key={u.id} className="p-2 text-left">
           <Link className="text-blue-700" to={`/u/${u.id}`}>{u.name}</Link>
           <button className="ml-2 text-xs text-slate-500" onClick={() => toggleCompare(u.id)}>remove</button></th>)}</tr></thead>
-        <tbody>{rows.map(([k, f]) => <tr key={k} className="border-t"><td className="p-2 font-medium">{k}</td>{us.map((u) => <td key={u.id}>{f(u)}</td>)}</tr>)}</tbody>
+        <tbody>{rows.map(([k, f]) => <tr key={k} className="border-t"><td className="p-2 font-medium" title={HELP[k]}>{k}</td>{us.map((u) => <td key={u.id}>{f(u)}</td>)}</tr>)}</tbody>
       </table>
     </div>
   )
@@ -68,7 +78,7 @@ function ByMajor() {
             {Object.entries(CIP_FAMILY).map(([k, v]) => <option key={k} value={`family:${k}`}>{v}</option>)}</optgroup>
           <optgroup label="Specific majors">{options.map(([cip, t]) => <option key={cip} value={cip}>{t}</option>)}</optgroup>
         </select></label>
-      <table className="w-full"><thead className="text-left"><tr><th>University</th><th>Bachelor's degrees</th><th>Share of school</th><th>Admit rate</th></tr></thead>
+      <table className="w-full"><thead className="text-left"><tr><th>University</th><th title="Bachelor's degrees awarded in the chosen field in the latest year (IPEDS completions).">Bachelor's degrees</th><th title="That field's degrees as a share of all bachelor's degrees the school awards (among its top programs).">Share of school</th><th title="Whole-university admission rate; per-major rates are not published.">Admit rate</th></tr></thead>
         <tbody>{rows.map(({ u, n, share }) => <tr key={u.id} className="border-t">
           <td className="py-1"><Link className="text-blue-700" to={`/u/${u.id}`}>{u.name}</Link></td>
           <td>{n || '—'}</td><td>{share != null && n ? pct(share) : '—'}</td><td>{pct(u.admissionRate)}</td></tr>)}</tbody></table>
@@ -94,7 +104,7 @@ function BySchool() {
       <label>Type of school:{' '}
         <select value={cat} onChange={(e) => setCat(e.target.value as CollegeCategory)}>
           {COLLEGE_CATEGORIES.map((c) => <option key={c}>{c}</option>)}</select></label>
-      <table className="w-full"><thead className="text-left"><tr><th>University</th><th>Matching school / college</th><th>Entering</th><th>Majors listed</th>{famNames && <th>{famNames} degrees</th>}</tr></thead>
+      <table className="w-full"><thead className="text-left"><tr><th>University</th><th title="School or college whose name matches the chosen type.">Matching school / college</th><th title="Students entering that school in the latest year, when the school publishes it.">Entering</th><th title="Number of majors plus departments listed for the matching school(s).">Majors listed</th>{famNames && <th>{famNames} degrees</th>}</tr></thead>
         <tbody>{rows.map(({ u, hits, degrees, known }) => <tr key={u.id} className="border-t align-top">
           <td className="py-1"><Link className="text-blue-700" to={`/u/${u.id}`}>{u.name}</Link></td>
           <td>{hits.length ? hits.map((c) => <div key={c.name}>{c.url ? <a className="text-blue-700" href={c.url} target="_blank" rel="noreferrer">{c.name}</a> : c.name}</div>)

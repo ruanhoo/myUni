@@ -24,6 +24,7 @@ export default function Browse() {
   }, [universities, f, sort])
   const set = <K extends keyof Filters>(k: K, v: Filters[K]) => { setF({ ...f, [k]: v }); setLimit(50) }
   const [tip] = useState(randomTip)
+  const satMin = useMemo(() => Math.floor(Math.min(1500, ...universities.map((u) => sat75(u) ?? 1600)) / 10) * 10, [universities])
   const input = 'border rounded px-2 py-1 bg-white'
   return (
     <div>
@@ -42,8 +43,8 @@ export default function Browse() {
         </select>
         <label>Max admission rate: {f.maxAdmit === 100 ? 'any' : `${f.maxAdmit}%`}
           <input type="range" min={5} max={100} step={5} className="w-full" value={f.maxAdmit} onChange={(e) => set('maxAdmit', +e.target.value)} /></label>
-        <label>Min SAT (75th pct): {f.minSat || 'any'}
-          <input type="range" min={0} max={1600} step={50} className="w-full" value={f.minSat} onChange={(e) => set('minSat', +e.target.value)} /></label>
+        <label title="Show only schools whose 75th-percentile SAT total is at least this value. The slider spans the range of these schools.">Min SAT (75th pct): {f.minSat || 'any'}
+          <input type="range" min={satMin} max={1600} step={10} className="w-full" value={f.minSat || satMin} onChange={(e) => set('minSat', +e.target.value <= satMin ? 0 : +e.target.value)} /></label>
         <label>Max tuition (non-resident): {f.maxCost >= 100000 ? 'any' : usd(f.maxCost)}
           <input type="range" min={5000} max={100000} step={5000} className="w-full" value={f.maxCost} onChange={(e) => set('maxCost', +e.target.value)} /></label>
       </div>
@@ -56,7 +57,7 @@ export default function Browse() {
       <div className="overflow-x-auto bg-white rounded shadow">
         <table className="w-full text-sm">
           <thead className="text-left bg-slate-100"><tr>
-            <th className="p-2">University</th><th>State</th><th>Admit</th><th>SAT mid-50%</th><th>Tuition*</th><th>Deadlines</th><th></th>
+            <th className="p-2" title="School name. Book icon = Ivy League, diamond = non-Ivy peer.">University</th><th title="State where the main campus is located.">State</th><th title="Admission rate: share of applicants admitted (College Scorecard, latest year). Lower means more selective.">Admit</th><th title="SAT total (Math + Evidence-Based Reading & Writing) from the 25th to the 75th percentile of enrolled students. Half of students score inside this range.">SAT mid-50%</th><th title="Sticker tuition and required fees you would pay as a non-resident: the out-of-state rate at public schools. Excludes housing, food and aid; international aid varies by school.">Tuition*</th><th title="A check mark means this school has curated application deadlines in the app.">Deadlines</th><th></th>
           </tr></thead>
           <tbody>{rows.slice(0, limit).map((u) => (
             <tr key={u.id} className="border-t">
