@@ -2,11 +2,18 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { parse } from 'yaml'
 import { z } from 'zod'
-import { DeadlinesFile, RankingsFile, SchoolsFile, UniversitySchema } from '../src/schema'
+import { DeadlinesFile, RankingsFile, SchoolsFile, TopSchoolsFile, UniversitySchema } from '../src/schema'
 
 const universities = existsSync('public/data/universities.json')
   ? z.array(UniversitySchema).parse(JSON.parse(readFileSync('public/data/universities.json', 'utf8')))
   : []
+// Merge group + search aliases from top-schools.yaml into the generated universities file.
+const top = new Map(TopSchoolsFile.parse(parse(readFileSync('data/curated/top-schools.yaml', 'utf8'))).map((t) => [t.id, t]))
+for (const u of universities) {
+  const t = top.get(u.id)
+  if (t) { u.group = t.group; u.aliases = t.aliases }
+}
+if (universities.length) writeFileSync('public/data/universities.json', JSON.stringify(universities))
 const known = new Set(universities.map((u) => u.id))
 
 const files = [

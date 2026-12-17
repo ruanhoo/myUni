@@ -36,8 +36,9 @@ header a.bg-white { background: var(--grass) !important; }
 .shadow { box-shadow: 4px 4px 0 rgba(0,0,0,.35) !important; }
 td, th { padding: 4px 8px; }
 tr.border-t, .divide-y > * + * { border-color: var(--stone) !important; }
-.text-slate-500, .text-slate-600, .text-slate-400 { color: #4a4a4a !important; }
-main > p, main > div > p, label { color: #fff; text-shadow: 2px 2px 0 var(--stone-dark); }
+.bg-white .text-slate-500, .bg-white .text-slate-600, .bg-white .text-slate-400 { color: #3a3a3a !important; }
+main .text-slate-500, main .text-slate-600 { color: #fff; }
+main p, main label { color: #fff; text-shadow: 2px 2px 0 var(--stone-dark); }
 .bg-white p, .bg-white label, .bg-white li { color: var(--ink); text-shadow: none; }
 .text-blue-700 { color: #1b4d9c !important; }
 .text-blue-700:hover { color: var(--redstone) !important; }
@@ -48,7 +49,7 @@ button { background: var(--stone); color: #fff; text-shadow: 2px 2px 0 var(--sto
   border: 3px solid; border-color: var(--stone-light) var(--stone-dark) var(--stone-dark) var(--stone-light); }
 button:hover { background: var(--grass); }
 button:active { border-color: var(--stone-dark) var(--stone-light) var(--stone-light) var(--stone-dark); }
-input, select { background: #000; color: #fff; border: 3px solid; border-color: var(--stone-dark) #fff #fff var(--stone-dark) !important; padding: 2px 8px; }
+input, select, select.bg-white, input.bg-white { background: #000 !important; color: #fff; border: 3px solid; border-color: var(--stone-dark) #fff #fff var(--stone-dark) !important; padding: 2px 8px; }
 input::placeholder { color: #aaa; }
 input[type=range] { accent-color: var(--grass); background: transparent; border: 0 !important; }
 input[type=checkbox] { accent-color: var(--grass); width: 18px; height: 18px; }
@@ -58,4 +59,7 @@ input[type=checkbox] { accent-color: var(--grass); width: 18px; height: 18px; }
 .bg-yellow-100 { background: var(--gold) !important; color: #000 !important; }
 .bg-green-100 { background: var(--grass) !important; color: #fff !important; }
 .text-amber-700 { color: #7a4a00 !important; }
-footer { color: #fff !important; text-shadow: 2px 2px 0 var(--stone-dark); }
+footer, footer * { color: #fff !important; text-shadow: 2px 2px 0 var(--stone-dark); }
+
+select option { background: #000; color: #fff; }
+.bg-white .text-slate-400 { color: #6a6a6a !important; }

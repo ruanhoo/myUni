@@ -9,10 +9,18 @@ export const defaultFilters: Filters = { q: '', group: '', state: '', control: '
 export const sat75 = (u: University) => (u.satMath75 != null && u.satEbrw75 != null ? u.satMath75 + u.satEbrw75 : null)
 export const sat25 = (u: University) => (u.satMath25 != null && u.satEbrw25 != null ? u.satMath25 + u.satEbrw25 : null)
 
+const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim()
+
+/** Match name, city, or any alias (e.g. "MIT", "UCLA", "Cal"). Short queries must match an alias exactly or start a word. */
+export function matches(u: University, q: string): boolean {
+  const hay = [u.name, u.city, ...u.aliases].map(norm)
+  return hay.some((h) => (q.length <= 3 ? h === q || h.split(' ').some((w) => w.startsWith(q)) : h.includes(q)))
+}
+
 export function applyFilters(list: University[], f: Filters): University[] {
-  const q = f.q.trim().toLowerCase()
+  const q = norm(f.q)
   return list.filter((u) => {
-    if (q && !`${u.name} ${u.city}`.toLowerCase().includes(q)) return false
+    if (q && !matches(u, q)) return false
     if (f.group && u.group !== f.group) return false
     if (f.state && u.state !== f.state) return false
     if (f.control && u.control !== f.control) return false

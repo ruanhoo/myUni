@@ -1,29 +1,29 @@
 # Scope of the project: the Ivy League plus non-Ivy peers of comparable selectivity/prestige.
 # The Scorecard fetch and the whole app are limited to these ids. Propose additions via PR.
-- { id: 166027, name: Harvard University, group: ivy }
-- { id: 130794, name: Yale University, group: ivy }
-- { id: 186131, name: Princeton University, group: ivy }
-- { id: 190150, name: Columbia University, group: ivy }
-- { id: 215062, name: University of Pennsylvania, group: ivy }
-- { id: 217156, name: Brown University, group: ivy }
-- { id: 190415, name: Cornell University, group: ivy }
-- { id: 182670, name: Dartmouth College, group: ivy }
-- { id: 243744, name: Stanford University, group: peer }
-- { id: 166683, name: Massachusetts Institute of Technology, group: peer }
-- { id: 110404, name: California Institute of Technology, group: peer }
-- { id: 198419, name: Duke University, group: peer }
-- { id: 144050, name: University of Chicago, group: peer }
-- { id: 147767, name: Northwestern University, group: peer }
-- { id: 162928, name: Johns Hopkins University, group: peer }
-- { id: 227757, name: Rice University, group: peer }
-- { id: 221999, name: Vanderbilt University, group: peer }
-- { id: 152080, name: University of Notre Dame, group: peer }
-- { id: 179867, name: Washington University in St. Louis, group: peer }
-- { id: 211440, name: Carnegie Mellon University, group: peer }
-- { id: 139658, name: Emory University, group: peer }
-- { id: 131496, name: Georgetown University, group: peer }
-- { id: 110635, name: University of California, Berkeley, group: peer }
-- { id: 110662, name: University of California, Los Angeles, group: peer }
-- { id: 170976, name: University of Michigan, group: peer }
-- { id: 234076, name: University of Virginia, group: peer }
-- { id: 123961, name: University of Southern California, group: peer }
+- { id: 166027, name: "name: Harvard University", group: ivy, aliases: ["Harvard"] }
+- { id: 130794, name: "name: Yale University", group: ivy, aliases: ["Yale"] }
+- { id: 186131, name: "name: Princeton University", group: ivy, aliases: ["Princeton"] }
+- { id: 190150, name: "name: Columbia University", group: ivy, aliases: ["Columbia", "CU"] }
+- { id: 215062, name: "name: University of Pennsylvania", group: ivy, aliases: ["UPenn", "Penn", "UPENN", "Wharton"] }
+- { id: 217156, name: "name: Brown University", group: ivy, aliases: ["Brown"] }
+- { id: 190415, name: "name: Cornell University", group: ivy, aliases: ["Cornell"] }
+- { id: 182670, name: "name: Dartmouth College", group: ivy, aliases: ["Dartmouth"] }
+- { id: 243744, name: "name: Stanford University", group: peer, aliases: ["Stanford", "SU"] }
+- { id: 166683, name: "name: Massachusetts Institute of Technology", group: peer, aliases: ["MIT"] }
+- { id: 110404, name: "name: California Institute of Technology", group: peer, aliases: ["Caltech", "CIT"] }
+- { id: 198419, name: "name: Duke University", group: peer, aliases: ["Duke"] }
+- { id: 144050, name: "name: University of Chicago", group: peer, aliases: ["UChicago", "UChi", "UC"] }
+- { id: 147767, name: "name: Northwestern University", group: peer, aliases: ["Northwestern", "NU"] }
+- { id: 162928, name: "name: Johns Hopkins University", group: peer, aliases: ["JHU", "Hopkins"] }
+- { id: 227757, name: "name: Rice University", group: peer, aliases: ["Rice"] }
+- { id: 221999, name: "name: Vanderbilt University", group: peer, aliases: ["Vanderbilt", "Vandy", "VU"] }
+- { id: 152080, name: "name: University of Notre Dame", group: peer, aliases: ["Notre Dame", "ND"] }
+- { id: 179867, name: "name: Washington University in St. Louis", group: peer, aliases: ["WashU", "WUSTL", "Wash U"] }
+- { id: 211440, name: "name: Carnegie Mellon University", group: peer, aliases: ["CMU", "Carnegie"] }
+- { id: 139658, name: "name: Emory University", group: peer, aliases: ["Emory"] }
+- { id: 131496, name: "name: Georgetown University", group: peer, aliases: ["Georgetown", "GU", "GTown"] }
+- { id: 110635, name: "name: University of California, Berkeley", group: peer, aliases: ["UC Berkeley", "UCB", "Cal", "Berkeley"] }
+- { id: 110662, name: "name: University of California, Los Angeles", group: peer, aliases: ["UCLA", "UC Los Angeles"] }
+- { id: 170976, name: "name: University of Michigan", group: peer, aliases: ["UMich", "U of M", "Michigan", "Ann Arbor"] }
+- { id: 234076, name: "name: University of Virginia", group: peer, aliases: ["UVA", "Virginia"] }
+- { id: 123961, name: "name: University of Southern California", group: peer, aliases: ["USC", "SC"] }

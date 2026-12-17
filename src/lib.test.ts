@@ -3,7 +3,7 @@ import { applyFilters, classify, defaultFilters, toIcs } from './lib'
 import { DeadlineEntrySchema, type University } from './schema'
 
 const u = (o: Partial<University>): University => ({
-  id: 1, name: 'Test U', group: 'peer', city: 'Town', state: 'CA', control: 'public', url: null, size: 1000,
+  id: 1, name: 'Test U', group: 'peer', aliases: [], city: 'Town', state: 'CA', control: 'public', url: null, size: 1000,
   admissionRate: 0.5, satMath25: 600, satMath75: 700, satEbrw25: 600, satEbrw75: 700,
   act25: 26, act75: 32, tuitionIn: 1, tuitionOut: 2, netPrice: 10000, gradRate: 0.8, lat: 0, lon: 0, ...o,
 })
@@ -16,6 +16,16 @@ describe('applyFilters', () => {
   })
   it('filters by admission rate', () => {
     expect(applyFilters(list, { ...defaultFilters, maxAdmit: 10 }).map((x) => x.id)).toEqual([2])
+  })
+})
+
+describe('search aliases', () => {
+  const ucla = u({ id: 3, name: 'University of California, Los Angeles', aliases: ['UCLA'] })
+  const mit = u({ id: 4, name: 'Massachusetts Institute of Technology', aliases: ['MIT'] })
+  it('finds by abbreviation, case/punctuation-insensitive', () => {
+    expect(applyFilters([ucla, mit], { ...defaultFilters, q: 'ucla' })).toEqual([ucla])
+    expect(applyFilters([ucla, mit], { ...defaultFilters, q: 'M.I.T' })).toEqual([mit])
+    expect(applyFilters([ucla, mit], { ...defaultFilters, q: 'massachusetts' })).toEqual([mit])
   })
 })
 
