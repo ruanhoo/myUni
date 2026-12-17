@@ -57,6 +57,7 @@ export const SchoolsEntrySchema = z.object({
   id: z.number(),
   colleges: z.array(z.object({
     name: z.string(), url: z.string().url().optional(), category: z.string().optional(),
+    description: z.string().optional(), descriptionSource: z.string().url().optional(),
     departments: z.array(z.string()).default([]), majors: z.array(z.string()).default([]),
     entering: z.number().optional().describe('first-year students entering this college, if officially published'),
     enteringYear: z.number().optional(), note: z.string().optional(),

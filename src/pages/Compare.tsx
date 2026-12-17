@@ -107,7 +107,7 @@ function BySchool() {
       <table className="w-full"><thead className="text-left"><tr><th>University</th><th title="School or college whose name matches the chosen type.">Matching school / college</th><th title="Students entering that school in the latest year, when the school publishes it.">Entering</th><th title="Number of majors plus departments listed for the matching school(s).">Majors listed</th>{famNames && <th>{famNames} degrees</th>}</tr></thead>
         <tbody>{rows.map(({ u, hits, degrees, known }) => <tr key={u.id} className="border-t align-top">
           <td className="py-1"><Link className="text-blue-700" to={`/u/${u.id}`}>{u.name}</Link></td>
-          <td>{hits.length ? hits.map((c) => <div key={c.name}>{c.url ? <a className="text-blue-700" href={c.url} target="_blank" rel="noreferrer">{c.name}</a> : c.name}</div>)
+          <td>{hits.length ? hits.map((c) => <div key={c.name} className="mb-1">{c.url ? <a className="text-blue-700" href={c.url} target="_blank" rel="noreferrer">{c.name}</a> : c.name}{c.description && <div className="text-xs text-slate-600 max-w-md">{c.description}</div>}</div>)
             : <span className="text-slate-500">{known ? 'none listed' : 'no data yet'}</span>}</td>
           <td>{hits.map((c) => c.entering?.toLocaleString()).filter(Boolean).join(', ') || '—'}</td>
           <td>{hits.reduce((t, c) => t + c.majors.length + c.departments.length, 0) || '—'}</td>

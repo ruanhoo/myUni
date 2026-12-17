@@ -23,12 +23,18 @@
     - Plant Sciences
     - Statistics and Biometry
     - Viticulture and Enology
+    description: Cornell CALS is a premier institution of scientific learning, tackling the complex challenges of our time through purpose-driven science. Its mission is to link the life, agricultural,
+      environmental, and social sciences to deliver education, discovery, and innovative solutions.
+    descriptionSource: https://cals.cornell.edu/about
   - name: College of Architecture, Art, and Planning
     url: https://aap.cornell.edu/admissions/undergraduate-admissions
     majors:
     - Architecture
     - Fine Arts
     - Urban and Regional Studies
+    description: A global leader in its fields, the College of Architecture, Art, and Planning at Cornell drives acts of transformation. It advances multidisciplinary research, critical inquiry, and creative
+      practices to address global challenges and shape resilient, hopeful futures.
+    descriptionSource: https://aap.cornell.edu/about
   - name: College of Arts & Sciences
     url: https://as.cornell.edu/admissions
     majors:
@@ -57,11 +63,16 @@
     - Public Policy
     - Sociology
     - Statistical Science
+    description: The College of Arts & Sciences is reimagining the liberal arts model of education. Its community values collaboration, hands-on learning, and a commitment to research excellence.
+    descriptionSource: https://as.cornell.edu/about
   - name: Cornell Jeb E. Brooks School of Public Policy
     url: https://publicpolicy.cornell.edu/undergraduate/
     majors:
     - Health Care Policy
     - Public Policy
+    description: The Brooks School offers a small, welcoming community with access to the people and resources of a world-renowned Ivy League institution. It prepares graduates to shape and evaluate policy
+      in the public and private sectors and to take on current and emerging societal problems.
+    descriptionSource: https://publicpolicy.cornell.edu/undergraduate/
   - name: Cornell David A. Duffield College of Engineering
     url: https://www.engineering.cornell.edu/admissions
     majors:
@@ -76,6 +87,9 @@
     - Materials Science and Engineering
     - Mechanical Engineering
     - Operations Research and Engineering
+    description: A highly collaborative and dynamic intellectual community, recognized for educating students well, conducting pioneering research, and advancing technological innovations that benefit people,
+      communities, and the world.
+    descriptionSource: https://www.duffield.cornell.edu/about
   - name: College of Human Ecology
     url: https://www.human.cornell.edu/admissions/home
     category: Other
@@ -86,6 +100,8 @@
     - Global and Public Health Sciences
     - Human Development
     - Nutritional Sciences
+    description: We are scientists, educators, designers, practitioners and researchers, boldly united in our quest to improve the human experience.
+    descriptionSource: https://www.human.cornell.edu/
   - name: Cornell SC Johnson College of Business
     url: https://business.cornell.edu/programs/undergraduate/admissions/
     departments:
@@ -94,11 +110,17 @@
     majors:
     - Applied Economics and Management
     - Hotel Administration
+    description: In 2016 Cornell united its three world-renowned business schools into one college. Business education at Cornell goes back more than a century, and the combined college aims to advance
+      a new era of purposeful, results-focused learning.
+    descriptionSource: https://business.cornell.edu/about/
   - name: School of Industrial and Labor Relations
     url: https://www.ilr.cornell.edu/programs/undergraduate-admissions
     category: Business
     majors:
     - Industrial and Labor Relations
+    description: The ILR School generates and shares knowledge to solve human problems, manage and resolve conflict, establish best practices in the workplace, and inform government policy. Its undergraduate
+      major is flexible and interdisciplinary.
+    descriptionSource: https://www.ilr.cornell.edu/
   sources:
   - https://admissions.cornell.edu/academics/colleges-schools-and-academic-areas-interest
   - https://admissions.cornell.edu/academics/majors
@@ -136,6 +158,9 @@
     - Chemistry
     - Quantitative Social Science
     note: Admitted to one undergraduate college; list is a selection of the program areas page, which does not label majors vs minors.
+    description: Dartmouth describes its academics as a place where you learn to think, imagine and do, with scholars from many fields collaborating; there are "no lines in the sand," so students move across
+      disciplines. Programs are grouped into art and performing arts, engineering, humanities, interdisciplinary studies, physical and life sciences, and social sciences.
+    descriptionSource: https://admissions.dartmouth.edu/academics/areas-study
   sources:
   - https://admissions.dartmouth.edu/academics/areas-study
 - id: 243744
@@ -151,6 +176,9 @@
     - Art and Design
     - Planning
     note: Grouping inferred; MIT admits to the institute, not to a school.
+    description: SA+P brings together architecture, planning, design, media, and the study of the built environment at MIT. Working across buildings and cities, technologies and cultures, it explores how
+      people shape the world and how the world shapes us.
+    descriptionSource: https://sap.mit.edu/
   - name: School of Engineering
     url: https://mitadmissions.org/discover/the-mit-education/majors-minors/
     majors:
@@ -163,6 +191,9 @@
     - Mechanical Engineering
     - Nuclear Science and Engineering
     note: Grouping inferred.
+    description: A global leader in engineering education and research, where major discoveries and innovations take shape. It trains future engineering leaders, expands foundational and applied knowledge,
+      and tackles pressing global problems; its motto is Mens et manus (mind and hand).
+    descriptionSource: https://engineering.mit.edu/about/
   - name: School of Science
     url: https://mitadmissions.org/discover/the-mit-education/majors-minors/
     category: Arts & Sciences
@@ -173,6 +204,9 @@
     - Mathematics
     - Physics
     note: Grouping inferred.
+    description: The global leader in conducting basic research at the scientific frontier, research central to fighting disease, protecting the climate, and building future technology. The school is committed
+      to teaching, giving every undergraduate a grounding in biology, chemistry, mathematics, and physics.
+    descriptionSource: https://science.mit.edu/about/
   - name: School of Humanities, Arts, and Social Sciences
     url: https://mitadmissions.org/discover/the-mit-education/majors-minors/
     category: Arts & Sciences
@@ -187,6 +221,8 @@
     - Political Science
     - Writing
     note: Grouping inferred.
+    description: The School of Humanities, Arts, and Social Sciences is made up of 13 different academic units, spanning disciplines from music and literature to economics and political science.
+    descriptionSource: https://shass.mit.edu/about
   - name: MIT Sloan School of Management
     url: https://mitadmissions.org/discover/the-mit-education/majors-minors/
     majors:
@@ -194,12 +230,17 @@
     - Finance
     - Management
     note: Grouping inferred.
+    description: MIT Sloan's mission is to develop principled, innovative leaders who improve the world and to generate ideas that advance management practice.
+    descriptionSource: https://mitsloan.mit.edu/about
   - name: MIT Schwarzman College of Computing
     url: https://mitadmissions.org/discover/the-mit-education/majors-minors/
     majors:
     - Artificial Intelligence and Decision Making
     - Computation and Cognition
     note: Grouping inferred.
+    description: The College addresses the opportunities and challenges of the computing age across hardware, software, algorithms, and AI. It reaches across MIT while giving computer science and AI a focused
+      home for education and research.
+    descriptionSource: https://computing.mit.edu/about/
   sources:
   - https://mitadmissions.org/discover/the-mit-education/majors-minors/
 - id: 110404
@@ -229,6 +270,9 @@
     - Physics
     - Materials Science
     note: One undifferentiated undergraduate admission; majors are called options; departments are the six academic divisions.
+    description: Caltech's undergraduate program is organized into six academic divisions, with a core curriculum that emphasizes learning across disciplines. First-years take the same classes for their
+      first two terms and declare an option at the end of the year; nine out of ten students conduct research.
+    descriptionSource: https://www.admissions.caltech.edu/why-caltech/academics/majors-minors
   sources:
   - https://www.admissions.caltech.edu/why-caltech/academics/majors-minors
 - id: 198419
@@ -252,6 +296,9 @@
     - Sociology
     - Statistical Science
     note: Selection of majors; grouping inferred (page does not label each by school).
+    description: Trinity is the heart of Duke University, with three divisions (Arts & Humanities, Natural Sciences, Social Sciences) delivering a contemporary liberal arts education in a research setting.
+      It educates 80 percent of Duke's undergraduates.
+    descriptionSource: https://trinity.duke.edu/about
   - name: Pratt School of Engineering
     url: https://admissions.duke.edu/academic-possibilities/
     majors:
@@ -261,6 +308,8 @@
     - Environmental Engineering
     - Mechanical Engineering
     - 'IDEAS: Interdisciplinary Engineering & Applied Science'
+    description: Pratt is a community that defines excellence in engineering education, research and service to society. It has been a professional school only since 1966.
+    descriptionSource: https://pratt.duke.edu/about/
   sources:
   - https://admissions.duke.edu/academic-possibilities/
 - id: 166027
@@ -323,6 +372,9 @@
     enteringYear: 2026
     note: Single undergraduate college; page states 50 concentrations (all listed here) and 49 secondary fields. Special concentration also exists. The 1,648 is the number enrolling from the Class of 2030
       per the admissions statistics page.
+    description: Harvard College is a close-knit undergraduate community within Harvard University, shaping the future for nearly 400 years. It is committed to helping students undergo an intellectual,
+      social, and personal transformation, living and learning in the Houses.
+    descriptionSource: https://college.harvard.edu/about
   sources:
   - https://college.harvard.edu/admissions
   - https://college.harvard.edu/admissions/apply/application-requirements
@@ -405,6 +457,9 @@
     note: Single undergraduate college; page says 80+ majors and programs (list truncated at 60 here; remaining include Philosophy, Physics, Political Science, Psychology, Religious Studies, Sociology,
       Statistics and Data Science, Theater Dance and Performance Studies, Urban Studies and others). Homepage news says 1,652 first-year students arrived in fall 2026 and 2,328 were admitted to the Class
       of 2030.
+    description: Yale College students choose from over 80 majors without the restrictions of a core curriculum. Each student starts undeclared and has until the end of sophomore year to pick a major, and
+      over 2,000 courses are available.
+    descriptionSource: https://admissions.yale.edu/majors
   sources:
   - https://admissions.yale.edu/
   - https://admissions.yale.edu/apply
@@ -458,6 +513,9 @@
     note: 'One admissions pool; degrees are A.B. and B.S.E.; page states 37 concentrations. Departments list is partial and capped at 25 plus a few. Engineering departments: Chemical and Biological, Civil
       and Environmental, Electrical and Computer, Mechanical and Aerospace, Operations Research and Financial Engineering, and Computer Science (both degrees). Also Public Policy (SPIA), Religion, Slavic,
       Sociology and Spanish & Portuguese. The 1,414 is total enrolled Class of 2030 as of Sept 4, 2026.'
+    description: Princeton's curriculum encourages students to explore many disciplines and develop a deep understanding in one area of concentration. Undergraduates may pursue an A.B. or a B.S.E. (through
+      the School of Engineering and Applied Science), and every student completes independent research culminating in a senior thesis.
+    descriptionSource: https://admission.princeton.edu/academics
   sources:
   - https://admission.princeton.edu/
   - https://admission.princeton.edu/apply/application-checklist
@@ -530,6 +588,9 @@
     - Theatre Arts
     - Urban Education
     note: B.A.; page says 60+ major-granting departments. No entering count published on the pages loaded.
+    description: The heart of the undergraduate experience and the home of most undergraduate students at Penn. It offers a liberal arts education blending broad foundational knowledge with deep study of
+      chosen interests, with an emphasis on innovation and practical application.
+    descriptionSource: https://admissions.upenn.edu/academics/four-schools/college-arts-sciences
   - name: Penn Engineering (School of Engineering and Applied Science)
     url: https://admissions.upenn.edu/academics/four-schools/penn-engineering
     departments: []
@@ -546,6 +607,9 @@
     - Biomedical Science (BAS)
     - Computer Science (BAS)
     note: B.S.E. and B.A.S. degrees.
+    description: Penn Engineering prepares students for global leadership in technology-based fields and beyond, teaching technology management, teamwork, communication, and ethics. It offers the Bachelor
+      of Science in Engineering (BSE) and the Bachelor of Applied Science (BAS).
+    descriptionSource: https://admissions.upenn.edu/academics/four-schools/penn-engineering
   - name: Penn Nursing (School of Nursing)
     url: https://admissions.upenn.edu/academics/four-schools/penn-nursing
     departments: []
@@ -553,6 +617,9 @@
     - Nursing (B.S.N.)
     - Nutrition Science (B.S. in Nutrition Science)
     note: 'Degrees per four-schools page: B.S.N. and B.S. in Nutrition Science.'
+    description: Penn Nursing is for students who want to advance the entire profession, from research and education to practice and policy, at one of the world's leading nursing schools. Undergraduates
+      pair clinical work with a strong liberal arts and sciences grounding.
+    descriptionSource: https://admissions.upenn.edu/academics/four-schools/penn-nursing
   - name: The Wharton School
     url: https://admissions.upenn.edu/academics/four-schools/wharton
     departments: []
@@ -578,6 +645,9 @@
     - Retailing
     - Statistics and Data Science
     note: 'B.S. in Economics; concentrations rather than majors. Dual-degree programs also named: Huntsman, Vagelos LSM, M&T, NHCM.'
+    description: Wharton is the world's first collegiate business school, pairing rigorous business training with the intellectual breadth of a leading research university. Every graduate earns a Bachelor
+      of Science in Economics, with a concentration of the student's choosing.
+    descriptionSource: https://admissions.upenn.edu/academics/four-schools/wharton
   sources:
   - https://admissions.upenn.edu/
   - https://admissions.upenn.edu/how-to-apply/first-year-applicants
@@ -659,6 +729,9 @@
     enteringYear: 2026
     note: 'Single undergraduate college with an Open Curriculum; page lists 93 concentrations plus 6 certificates (list truncated at 60 here). Special programs: PLME (4,687 applicants, 50 enrolled) and
       Brown|RISD Dual Degree (856 applicants, 20 enrolled). The 1,723 is the Class of 2030 enrolled count.'
+    description: Brown's undergraduate experience is rooted in the academic rigor and intellectual entrepreneurism of its Open Curriculum, a flexible yet rigorous approach meant to produce creative thinkers,
+      risk-takers, and problem-solvers. Students try courses across many subjects before focusing on one of more than 80 concentrations.
+    descriptionSource: https://www.brown.edu/academics/
   sources:
   - https://admission.brown.edu/
   - https://admission.brown.edu/first-year
