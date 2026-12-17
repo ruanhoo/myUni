@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { applyFilters, classify, defaultFilters, toIcs } from './lib'
+import { applyFilters, classify, defaultFilters, gap, toIcs } from './lib'
 import { DeadlineEntrySchema, type University } from './schema'
 
 const u = (o: Partial<University>): University => ({
@@ -60,5 +60,20 @@ describe('schema', () => {
     const r = DeadlineEntrySchema.safeParse({ id: 1, cycle: '2026-27', source: 'https://x.edu', lastVerified: '2026-12-01',
       rounds: [{ type: 'RD', deadline: 'Jan 1' }] })
     expect(r.success).toBe(false)
+  })
+})
+
+describe('gap', () => {
+  const s = u({ satMath25: 750, satMath75: 800, satEbrw25: 760, satEbrw75: 790 }) // 1510–1590
+  it('computes distance below the range', () => {
+    expect(gap(s, 1450, null)).toMatchObject({ metric: 'SAT', toLo: 60, toMid: 100, status: 'below' })
+  })
+  it('detects inside and above', () => {
+    expect(gap(s, 1550, null)?.status).toBe('inside')
+    expect(gap(s, 1600, null)?.status).toBe('above')
+  })
+  it('falls back to ACT and returns null without a score', () => {
+    expect(gap(u({ satMath25: null }), null, 30)?.metric).toBe('ACT')
+    expect(gap(s, null, null)).toBeNull()
   })
 })

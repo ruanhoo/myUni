@@ -115,3 +115,9 @@ button:hover .sprite, a:hover > .sprite { animation: bob .5s steps(2) 2; }
 th[title], td[title] { cursor: help; text-decoration: underline dotted var(--tan); text-underline-offset: 4px; }
 header a.logo { background: transparent !important; border: 0 !important; padding: 0 !important; }
 header a.logo span.font-bold { text-shadow: 2px 2px 0 var(--cream-edge); }
+
+/* Gap meter + badges */
+.gap-track { position: relative; height: 18px; background: #e8e1c8; border: 3px solid var(--ink); margin: 6px 0 2px; }
+.gap-band { position: absolute; top: 0; bottom: 0; background: var(--grass); opacity: .85; }
+.gap-you { position: absolute; top: -8px; width: 8px; height: 30px; background: var(--red); border: 2px solid var(--ink); transform: translateX(-50%); transition: left .5s steps(10, end); }
+.badge-locked { filter: grayscale(1); opacity: .55; }

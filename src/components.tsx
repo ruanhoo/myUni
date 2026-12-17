@@ -1,3 +1,4 @@
+import type { Gap } from "./lib"
 import type { HistoryRow } from './schema'
 
 /** Tiny dependency-free SVG line chart. */
@@ -28,4 +29,26 @@ export const yield_ = (r: HistoryRow) => (r.admitted && r.enrolled != null ? r.e
 
 export function Bar({ value, max }: { value: number; max: number }) {
   return <div className="h-3 bg-slate-100" style={{ width: 160 }}><div className="h-3" style={{ width: `${(value / max) * 100}%`, background: '#6cbf4b' }} /></div>
+}
+
+/** Shows where your score sits against a school's middle-50% range, with a friendly next step. */
+export function GapMeter({ g, policy }: { g: Gap | null; policy?: string }) {
+  if (!g) return <p className="text-sm text-slate-500">Add your SAT or ACT in My list to see how far you are from this school.</p>
+  const max = g.metric === 'SAT' ? 1600 : 36, min = g.metric === 'SAT' ? Math.min(g.lo, g.you) - 150 : Math.min(g.lo, g.you) - 6
+  const at = (v: number) => `${Math.min(100, Math.max(0, ((v - min) / (max - min)) * 100))}%`
+  const unit = g.metric === 'SAT' ? 'points' : 'points'
+  const msg = g.status === 'above' ? `You are above the middle range — your ${g.metric} is a strength here!`
+    : g.status === 'inside' ? `You are inside the middle range. ${g.hi - g.you} ${unit} to the top of it.`
+    : `${g.toLo} ${unit} to reach the bottom of the range, ${g.toMid} to the middle. That is a real, reachable goal.`
+  return (
+    <div className="gap text-sm">
+      <div className="gap-track" aria-label={`${g.metric} ${g.you}, school range ${g.lo} to ${g.hi}`}>
+        <i className="gap-band" style={{ left: at(g.lo), width: `calc(${at(g.hi)} - ${at(g.lo)})` }} />
+        <i className="gap-you" style={{ left: at(g.you) }} />
+      </div>
+      <div className="flex justify-between text-xs text-slate-500"><span>{g.metric} {Math.round(min)}</span><span>School middle 50%: {g.lo}–{g.hi}</span><span>{max}</span></div>
+      <p><b>You: {g.you}.</b> {msg}</p>
+      {g.status === 'below' && <p className="text-slate-600">Next steps: practise your weakest section for 20 minutes a day (Khan Academy is free) and plan a retake{policy === 'optional' ? '; this school is test-optional, so you can also decide later whether to send scores' : ''}.</p>}
+    </div>
+  )
 }

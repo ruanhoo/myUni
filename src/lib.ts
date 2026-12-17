@@ -66,3 +66,16 @@ export function toIcs(events: { uid: string; date: string; title: string; descri
 
 /** Sticker tuition for an applicant with no US residency: out-of-state rate at publics, flat rate at privates. */
 export const intlTuition = (u: { tuitionIn: number | null; tuitionOut: number | null }): number | null => u.tuitionOut ?? u.tuitionIn
+
+export type Gap = { metric: 'SAT' | 'ACT'; you: number; lo: number; hi: number; toLo: number; toMid: number; status: 'above' | 'inside' | 'below' }
+/** Where a student's score sits against a school's middle-50% range (SAT preferred, ACT fallback). */
+export function gap(u: University, sat: number | null, act: number | null): Gap | null {
+  const sLo = sat25(u), sHi = sat75(u)
+  const pick = sat != null && sLo != null && sHi != null ? { metric: 'SAT' as const, you: sat, lo: sLo, hi: sHi }
+    : act != null && u.act25 != null && u.act75 != null ? { metric: 'ACT' as const, you: act, lo: u.act25, hi: u.act75 } : null
+  if (!pick) return null
+  const mid = (pick.lo + pick.hi) / 2
+  return { ...pick, toLo: Math.max(0, pick.lo - pick.you), toMid: Math.max(0, Math.round(mid - pick.you)),
+    status: pick.you >= pick.hi ? 'above' : pick.you >= pick.lo ? 'inside' : 'below' }
+}
+export const TIER_LABEL: Record<Tier, string> = { reach: 'dream', target: 'strong chance', safety: 'backup', unknown: 'add your score' }
