@@ -40,7 +40,7 @@ export default function App() {
             <NavLink to="/" end className={link}><Sprite name="grass" size={16} className="nav-ic" /> Browse</NavLink>
             <NavLink to="/compare" className={link}><Sprite name="sword" size={16} className="nav-ic" /> Compare ({compare.length})</NavLink>
             <NavLink to="/growth" className={link}><Sprite name="heart" size={16} className="nav-ic" /> Growth</NavLink>
-            <NavLink to="/match" className={link}><Sprite name="pickaxe" size={16} className="nav-ic" /> Major quiz</NavLink>
+            <NavLink to="/match" className={link}><Sprite name="pickaxe" size={16} className="nav-ic" /> Majors</NavLink>
             <NavLink to="/quiz" className={link}><Sprite name="orb" size={16} className="nav-ic" /> Games</NavLink>
             <NavLink to="/my-list" className={(s) => `${link(s)} ${bump ? 'pop' : ''}`}><Sprite name="chest" size={16} className="nav-ic" /> My list ({list.length})</NavLink>
           </nav>

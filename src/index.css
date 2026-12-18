@@ -132,6 +132,10 @@ main { overflow-wrap: anywhere; }
   h1 { font-size: .95rem; } h2 { font-size: .7rem; }
   /* tables scroll sideways instead of breaking the page */
   main table { display: block; overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
+  main table td, main table th { min-width: 4.5rem; padding: 6px 6px; }
+  main table th { white-space: nowrap; }
+  main table td:first-child, main table th:first-child { min-width: 9.5rem; }
+  main table td:has(button) { white-space: nowrap; min-width: 0; }
   /* comfortable touch targets; 16px+ inputs stop iOS zoom */
   button, select, input:not([type=checkbox]):not([type=range]) { min-height: 40px; font-size: 16px; }
   input[type=checkbox] { width: 24px; height: 24px; flex: none; }
@@ -141,15 +145,14 @@ main { overflow-wrap: anywhere; }
   /* bottom tab bar */
   header nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: var(--cream); border-top: 4px solid var(--grass);
     display: flex; gap: 4px; padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); overflow-x: auto; justify-content: space-between; }
-  header nav a { flex: 1 0 auto; min-width: 54px; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center;
-    font-size: .45rem !important; padding: 6px 4px !important; line-height: 1.3; }
+  header nav a { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center;
+    font-size: .4rem !important; padding: 6px 2px !important; word-break: break-word; line-height: 1.3; }
   header nav a .nav-ic { width: 22px; height: 22px; }
   header > div { padding-top: 8px !important; padding-bottom: 8px !important; }
   .mascot { align-items: flex-start; } .mascot svg { width: 48px; height: 48px; flex: none; }
   .gap-you { width: 10px; }
   .cloud { display: none; }
 }
-@media (max-width: 380px) { header nav a { min-width: 48px; } }
 
 /* Print: show only the summary */
 @media print {
