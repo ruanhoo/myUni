@@ -53,6 +53,10 @@ const TIPS = [
   'Quebec or non-US schooling? Check whether the English test requirement applies to you.',
   'Visit each school’s official page via the “official source” links.',
   'A backup school you would actually enjoy is a win, not a failure.',
+  'Colleges read applications holistically — grades are only one part of who you are.',
+  'Depth beats breadth: one activity you love for years says more than ten you joined once.',
+  'Try the Growth tab to notice how you are developing in all areas, not just grades.',
+  'Caring for family or working a part-time job is real leadership and responsibility.',
   'Small steps count: one quest ticked today is progress.',
 ]
 export const randomTip = () => TIPS[Math.floor(Math.random() * TIPS.length)]

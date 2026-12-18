@@ -15,6 +15,8 @@ const PROCESS: Q[] = [
   { text: 'Need-blind admission means…', options: ['Your finances are not considered in the admit decision', 'No aid is offered', 'Only grades are read', 'Essays are optional'], answer: 0, why: 'Many schools are need-blind for US applicants but not for international ones, so check.' },
   { text: 'When is a good time to start essay drafts?', options: ['Summer before grade 12', 'The night before the deadline', 'After you are admitted', 'Grade 9, then never touch them'], answer: 0, why: 'Drafting in summer leaves time for feedback and rewrites before fall deadlines.' },
   { text: 'Who should you ask for a recommendation letter?', options: ['Teachers who know your work well', 'Anyone famous', 'A relative', 'Only your counsellor'], answer: 0, why: 'Ask early, and give them a short note about what you are proud of.' },
+  { text: 'What does “holistic review” mean?', options: ['Admissions considers your whole background, not just grades and scores', 'Only grades matter', 'Only essays matter', 'Everyone is accepted'], answer: 0, why: 'Schools read about your character, activities, context and growth along with academics. There is no single formula.' },
+  { text: 'Which usually says more in an application?', options: ['A few activities you did with depth and care', 'A long list you joined once', 'Only the most famous clubs', 'Whatever your friends chose'], answer: 0, why: 'Sustained, genuine interest shows character better than a long list.' },
   { text: 'Where should you confirm an application deadline?', options: ['The official admissions website', 'A forum post', 'A friend', 'Last year’s PDF'], answer: 0, why: 'Dates change. The official page is always the source of truth.' },
 ]
 
