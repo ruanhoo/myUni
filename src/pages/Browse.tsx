@@ -56,7 +56,24 @@ export default function Browse() {
           <option value="name">Name</option><option value="admit">Admission rate</option>
           <option value="sat">SAT (high→low)</option><option value="cost">Tuition</option></select></label>
       </div>
-      <div className="overflow-x-auto bg-white rounded shadow">
+      <ul className="sm:hidden space-y-3">{rows.slice(0, limit).map((u) => (
+        <li key={u.id} className="bg-white p-3 text-sm">
+          <p className="font-bold flex items-center gap-2"><Sprite name={u.group === 'ivy' ? 'book' : 'diamond'} size={18} title={u.group === 'ivy' ? 'Ivy League' : 'Peer school'} />
+            <Link className="text-blue-700" to={`/u/${u.id}`}>{u.name}</Link></p>
+          <p className="text-slate-500">{u.city}, {u.state}{hasDeadlines.has(u.id) ? ' · ✓ deadlines' : ''}</p>
+          <dl className="grid grid-cols-3 gap-2 my-2">
+            <div><dt className="text-slate-500">Admit</dt><dd className="font-bold">{pct(u.admissionRate)}</dd></div>
+            <div><dt className="text-slate-500">SAT mid-50%</dt><dd className="font-bold">{u.satMath25 != null && u.satEbrw25 != null ? `${u.satMath25 + u.satEbrw25}–${sat75(u)}` : '—'}</dd></div>
+            <div><dt className="text-slate-500">Tuition*</dt><dd className="font-bold">{usd(intlTuition(u))}</dd></div>
+          </dl>
+          <div className="flex gap-2">
+            <button className="flex-1" onClick={() => toggleList(u.id)}>{list.includes(u.id) ? '♥' : '♡'} list</button>
+            <button className="flex-1" onClick={() => toggleCompare(u.id)}>{compare.includes(u.id) ? '✓' : '+'} compare</button>
+          </div>
+        </li>))}
+        <li className="text-xs text-slate-500">*Non-resident tuition before aid.</li>
+      </ul>
+      <div className="hidden sm:block overflow-x-auto bg-white rounded shadow">
         <table className="w-full text-sm">
           <thead className="text-left bg-slate-100"><tr>
             <th className="p-2" title="School name. Book icon = Ivy League, diamond = non-Ivy peer.">University</th><th title="State where the main campus is located.">State</th><th title="Admission rate: share of applicants admitted (College Scorecard, latest year). Lower means more selective.">Admit</th><th title="SAT total (Math + Evidence-Based Reading & Writing) from the 25th to the 75th percentile of enrolled students. Half of students score inside this range.">SAT mid-50%</th><th title="Sticker tuition and required fees you would pay as a non-resident: the out-of-state rate at public schools. Excludes housing, food and aid; international aid varies by school.">Tuition*</th><th title="A check mark means this school has curated application deadlines in the app.">Deadlines</th><th></th>
