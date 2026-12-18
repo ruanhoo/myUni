@@ -4,8 +4,9 @@ import { burst } from '../fx'
 import { useLocal } from '../data'
 import { Sprite, XpBar } from '../pixel'
 import { buildRound } from '../quiz'
+import Guess from './Guess'
 
-export default function Quiz() {
+function QuizGame() {
   const { universities } = useApp()
   const [qs, setQs] = useState(() => buildRound(universities))
   const [i, setI] = useState(0)
@@ -45,6 +46,19 @@ export default function Quiz() {
         <p className="text-sm">{score >= 8 ? 'Expert explorer! You know your universities.' : score >= 5 ? 'Nice work — keep exploring to level up.' : 'Good start! Browse a few schools and try again.'}</p>
         <button onClick={again} className="font-bold">Play again</button>
       </div>}
+    </div>
+  )
+}
+
+export default function Games() {
+  const [mode, setMode] = useLocal<string>('games-mode', 'quiz')
+  return (
+    <div className="space-y-4">
+      <div className="flex gap-2 flex-wrap">
+        <button className={mode === 'quiz' ? 'font-bold underline' : ''} onClick={() => setMode('quiz')}>Uni Quiz</button>
+        <button className={mode === 'guess' ? 'font-bold underline' : ''} onClick={() => setMode('guess')}>Guess the school</button>
+      </div>
+      {mode === 'guess' ? <Guess /> : <QuizGame />}
     </div>
   )
 }

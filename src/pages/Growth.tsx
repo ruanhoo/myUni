@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { burst } from '../fx'
 import { useLocal } from '../data'
 import { Sprite, XpBar } from '../pixel'
+import { StoryPrompts } from '../extras'
 import { AREAS, areaStats, growthBadges, nudge, type AreaId, type Entry } from '../growth'
 
 function Radar({ levels }: { levels: number[] }) {
@@ -52,6 +53,7 @@ export default function Growth() {
           <Sprite name="star" size={22} className={b.on ? 'bob' : ''} /><span>{b.name}<span className="block text-xs text-slate-500">{b.on ? 'Unlocked!' : b.how}</span></span></li>)}</ul>
         <div className="mt-2"><XpBar value={badges.filter((b) => b.on).length} max={badges.length} /></div>
       </section>
+      <StoryPrompts es={es} />
       <section><h2 className="font-semibold mb-2">Your journal ({es.length})</h2>
         {!es.length ? <p className="text-sm text-slate-600">Nothing yet. Start with one thing you already do and enjoy.</p> :
           <ul className="space-y-2">{es.map((e) => <li key={e.id} className="bg-white p-2 text-sm">

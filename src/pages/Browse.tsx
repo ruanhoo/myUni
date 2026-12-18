@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { useLocal } from '../data'
 import { useApp } from '../App'
 import { Mascot, Sprite } from '../pixel'
+import { FactCard } from '../extras'
 import { applyFilters, defaultFilters, intlTuition, sat75, type Filters } from '../lib'
 
 const pct = (n: number | null) => (n == null ? '—' : `${Math.round(n * 100)}%`)
@@ -29,6 +30,7 @@ export default function Browse() {
   return (
     <div>
       <Mascot />
+      <FactCard us={universities} />
       <div className="grid gap-3 md:grid-cols-3 mb-4 text-sm">
         <input className={input} placeholder="Search name or city" value={f.q} onChange={(e) => set('q', e.target.value)} />
         <select className={input} value={f.group} onChange={(e) => set('group', e.target.value as Filters['group'])}>

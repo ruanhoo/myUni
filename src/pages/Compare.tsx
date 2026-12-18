@@ -48,7 +48,7 @@ export default function Compare() {
   const [tab, setTab] = useLocal<(typeof TABS)[number][0]>('compare-tab', 'uni')
   return (
     <div className="space-y-3">
-      <div className="flex gap-2">{TABS.map(([k, label]) =>
+      <div className="flex flex-wrap gap-2">{TABS.map(([k, label]) =>
         <button key={k} className={tab === k ? 'font-bold underline' : ''} onClick={() => setTab(k)}>{label}</button>)}</div>
       {tab === 'uni' ? <Universities /> : tab === 'major' ? <ByMajor /> : <BySchool />}
     </div>

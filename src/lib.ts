@@ -1,4 +1,4 @@
-import type { University } from './schema'
+import type { DeadlineEntry, University } from './schema'
 
 export type Filters = {
   q: string; group: '' | University['group']; state: string; control: '' | University['control']
@@ -79,3 +79,20 @@ export function gap(u: University, sat: number | null, act: number | null): Gap 
     status: pick.you >= pick.hi ? 'above' : pick.you >= pick.lo ? 'inside' : 'below' }
 }
 export const TIER_LABEL: Record<Tier, string> = { reach: 'dream', target: 'strong chance', safety: 'backup', unknown: 'add your score' }
+
+export type Evt = { uid: string; date: string; title: string; description: string }
+/** Deadline and decision events for a set of schools, sorted by date. */
+export function buildEvents(us: University[], deadlines: DeadlineEntry[]): Evt[] {
+  return us.flatMap((u) => {
+    const d = deadlines.find((x) => x.id === u.id)
+    return (d?.rounds ?? []).flatMap((r) => [
+      { uid: `${u.id}-${r.type}-dl`, date: r.deadline, title: `${u.name}: ${r.type} deadline`, description: d!.source },
+      ...(r.decision ? [{ uid: `${u.id}-${r.type}-dec`, date: r.decision, title: `${u.name}: ${r.type} decision`, description: d!.source }] : []),
+    ])
+  }).sort((a, b) => a.date.localeCompare(b.date))
+}
+
+/** Tuition in CAD for a user-supplied exchange rate (CAD per 1 USD); null when unknown. */
+export function toCad(usd: number | null, rate: number): number | null {
+  return usd != null && rate > 0 ? Math.round(usd * rate) : null
+}

@@ -11,6 +11,7 @@ import MyList from './pages/MyList'
 import Quiz from './pages/Quiz'
 import Match from './pages/Match'
 import Growth from './pages/Growth'
+import Share from './pages/Share'
 
 type Ctx = NonNullable<ReturnType<typeof useData>['data']> & {
   list: number[]; toggleList: (id: number) => void
@@ -40,7 +41,7 @@ export default function App() {
             <NavLink to="/compare" className={link}><Sprite name="sword" size={16} className="nav-ic" /> Compare ({compare.length})</NavLink>
             <NavLink to="/growth" className={link}><Sprite name="heart" size={16} className="nav-ic" /> Growth</NavLink>
             <NavLink to="/match" className={link}><Sprite name="pickaxe" size={16} className="nav-ic" /> Major quiz</NavLink>
-            <NavLink to="/quiz" className={link}><Sprite name="orb" size={16} className="nav-ic" /> Quiz</NavLink>
+            <NavLink to="/quiz" className={link}><Sprite name="orb" size={16} className="nav-ic" /> Games</NavLink>
             <NavLink to="/my-list" className={(s) => `${link(s)} ${bump ? 'pop' : ''}`}><Sprite name="chest" size={16} className="nav-ic" /> My list ({list.length})</NavLink>
           </nav>
         </div>
@@ -58,6 +59,7 @@ export default function App() {
               <Route path="/quiz" element={<Quiz />} />
               <Route path="/match" element={<Match />} />
               <Route path="/growth" element={<Growth />} />
+              <Route path="/share" element={<Share />} />
             </Routes>
           </C.Provider>
         )}

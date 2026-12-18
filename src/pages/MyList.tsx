@@ -4,7 +4,9 @@ import { burst } from '../fx'
 import { Sprite, XpBar } from '../pixel'
 import { useLocal } from '../data'
 import { GapMeter } from '../components'
-import { classify, gap, TIER_LABEL, toIcs } from '../lib'
+import { buildEvents, classify, gap, TIER_LABEL, toIcs } from '../lib'
+import { CadCosts } from '../extras'
+import { growthBadges, type Entry } from '../growth'
 import { BADGES, GRADES, QUESTS } from '../quests'
 
 const badge = { reach: 'bg-red-100 text-red-800', target: 'bg-yellow-100 text-yellow-800', safety: 'bg-green-100 text-green-800', unknown: 'bg-slate-100 text-slate-600' }
@@ -15,20 +17,16 @@ export default function MyList() {
   const [act, setAct] = useLocal<string>('act', '')
   const [done, setDone] = useLocal<string[]>('quests', [])
   const [dreams, setDreams] = useLocal<number[]>('dreams', [])
+  const [growth] = useLocal<Entry[]>('growth', [])
   const [grade, setGrade] = useLocal<number>('grade', 11)
   const us = list.map((id) => universities.find((u) => u.id === id)!).filter(Boolean)
-  const events = us.flatMap((u) => {
-    const d = deadlines.find((x) => x.id === u.id)
-    return (d?.rounds ?? []).flatMap((r) => [
-      { uid: `${u.id}-${r.type}-dl`, date: r.deadline, title: `${u.name}: ${r.type} deadline`, description: d!.source },
-      ...(r.decision ? [{ uid: `${u.id}-${r.type}-dec`, date: r.decision, title: `${u.name}: ${r.type} decision`, description: d!.source }] : []),
-    ])
-  }).sort((a, b) => a.date.localeCompare(b.date))
+  const events = buildEvents(us, deadlines)
   const today = new Date().toISOString().slice(0, 10)
   const nowMs = Date.now()
   const daysTo = (d: string) => { const n = Math.ceil((new Date(d + 'T23:59:59').getTime() - nowMs) / 86400000); return n === 0 ? 'today!' : n === 1 ? 'tomorrow' : `in ${n} days` }
   const next = events.find((e) => e.date >= today && /deadline/.test(e.title))
   const dreamUs = dreams.map((id) => us.find((u) => u.id === id)).filter((u): u is NonNullable<typeof u> => !!u)
+  const gb = growthBadges(growth)
   const ctx = { done: done.length, total: QUESTS.length, listSize: us.length, hasScore: !!(Number(sat) || Number(act)), dreams: dreamUs.length }
   const download = () => {
     const url = URL.createObjectURL(new Blob([toIcs(events)], { type: 'text/calendar' }))
@@ -46,7 +44,7 @@ export default function MyList() {
       </section>
       <section>
         <h2 className="font-semibold mb-2">My list</h2>
-        <div className="flex gap-3 text-sm mb-3">
+        <div className="flex flex-wrap gap-3 text-sm mb-3">
           <label>SAT total <input className="border rounded px-2 py-1 w-24 bg-white" inputMode="numeric" value={sat} onChange={(e) => setSat(e.target.value)} /></label>
           <label>ACT <input className="border rounded px-2 py-1 w-20 bg-white" inputMode="numeric" value={act} onChange={(e) => setAct(e.target.value)} /></label>
           <span className="text-slate-500">Used only for the dream / strong chance / backup label and the gap meter; stays in your browser.</span>
@@ -79,11 +77,14 @@ export default function MyList() {
               <input type="checkbox" checked={done.includes(q.id)} onChange={() => { if (!done.includes(q.id)) burst(done.length + 1 === QUESTS.length ? 40 : 10); setDone(done.includes(q.id) ? done.filter((x) => x !== q.id) : [...done, q.id]) }} />
               <span><span className="text-slate-500">{q.when} · </span>{q.title}<span className="block text-xs text-slate-500">{q.tip}</span></span></label></li>)}</ul></li>)}</ul>
       </section>
+      <CadCosts us={us} />
+      <p><Link className="text-blue-700" to="/share">Open parent summary (printable) →</Link></p>
       <section>
         <h2 className="font-semibold mb-2">Badges</h2>
         <ul className="flex flex-wrap gap-2">{BADGES.map((b) => { const on = b.earned(ctx); return (
           <li key={b.id} title={b.how} className={`bg-white p-2 text-sm flex items-center gap-2 ${on ? '' : 'badge-locked'}`}>
-            <Sprite name={b.icon} size={22} className={on ? 'bob' : ''} /> <span>{b.name}<span className="block text-xs text-slate-500">{on ? 'Unlocked!' : b.how}</span></span></li>) })}</ul>
+            <Sprite name={b.icon} size={22} className={on ? 'bob' : ''} /> <span>{b.name}<span className="block text-xs text-slate-500">{on ? 'Unlocked!' : b.how}</span></span></li>) })}
+          {gb.map((b) => <li key={b.id} title={b.how} className={`bg-white p-2 text-sm flex items-center gap-2 ${b.on ? '' : 'badge-locked'}`}><Sprite name="heart" size={22} className={b.on ? 'bob' : ''} /> <span>{b.name}<span className="block text-xs text-slate-500">{b.on ? 'Unlocked!' : b.how}</span></span></li>)}</ul>
       </section>
     </div>
   )
