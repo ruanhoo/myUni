@@ -1,4 +1,5 @@
 import { Link, useParams } from 'react-router-dom'
+import { WhyThisSchool } from '../components-why'
 import { useState } from 'react'
 import { useApp } from '../App'
 import { Sprite } from '../pixel'
@@ -68,6 +69,7 @@ export default function Detail() {
         {stat('ACT mid-50%', u.act25 != null ? `${u.act25}–${u.act75}` : '—')}{stat('Graduation rate (6yr)', pct(u.gradRate))}
         {stat('Tuition for you (non-resident)', usd(intlTuition(u)))}{stat('Tuition if state resident', usd(u.tuitionIn))}
       </section>
+      <WhyThisSchool u={u} all={universities} majors={mj} profile={pf} ranking={rk} schools={schools.find((x) => x.id === id)} />
       {pf && (pf.application.fee != null || pf.application.requirementsNote) && (
         <section><h2>Application info</h2>
           <div className="bg-white p-3 text-sm space-y-1">

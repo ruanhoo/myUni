@@ -9,6 +9,7 @@ import Detail from './pages/Detail'
 import Compare from './pages/Compare'
 import MyList from './pages/MyList'
 import Quiz from './pages/Quiz'
+import Match from './pages/Match'
 
 type Ctx = NonNullable<ReturnType<typeof useData>['data']> & {
   list: number[]; toggleList: (id: number) => void
@@ -36,6 +37,7 @@ export default function App() {
           <nav className="flex gap-2 text-sm">
             <NavLink to="/" end className={link}><Sprite name="grass" size={16} className="nav-ic" /> Browse</NavLink>
             <NavLink to="/compare" className={link}><Sprite name="sword" size={16} className="nav-ic" /> Compare ({compare.length})</NavLink>
+            <NavLink to="/match" className={link}><Sprite name="pickaxe" size={16} className="nav-ic" /> Major quiz</NavLink>
             <NavLink to="/quiz" className={link}><Sprite name="orb" size={16} className="nav-ic" /> Quiz</NavLink>
             <NavLink to="/my-list" className={(s) => `${link(s)} ${bump ? 'pop' : ''}`}><Sprite name="chest" size={16} className="nav-ic" /> My list ({list.length})</NavLink>
           </nav>
@@ -52,6 +54,7 @@ export default function App() {
               <Route path="/compare" element={<Compare />} />
               <Route path="/my-list" element={<MyList />} />
               <Route path="/quiz" element={<Quiz />} />
+              <Route path="/match" element={<Match />} />
             </Routes>
           </C.Provider>
         )}
